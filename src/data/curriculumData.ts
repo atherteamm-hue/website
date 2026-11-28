@@ -473,8 +473,8 @@ workshop: {
         { label: "2025", url: "/differential-equations/past-papers/final/final-summer-2025-dr-ghalib.pdf" },
         { label: "2024", url: "/differential-equations/past-papers/final/final-summer-2024.pdf" },
         { label: "Screen", url: "/differential-equations/past-papers/final/final-screens.pdf" },
-        { label: "Unspecified", url: "/differential-equations/past-papers/final/final.pdf" },
-        { label: "Unspecified", url: "/differential-equations/past-papers/final/final-2.pdf" }
+        { label: "Final", url: "/differential-equations/past-papers/final/final.pdf" },
+        { label: "Final", url: "/differential-equations/past-papers/final/final-2.pdf" }
       ]
     } 
   },
@@ -632,8 +632,8 @@ probability: {
         { label: "2022", url: "/statics/past-papers/mid/mid-2022.pdf" },
         { label: "Screen", url: "/statics/past-papers/mid/mid-screens.pdf" },
         { label: "Screen", url: "/statics/past-papers/mid/mid-screens-2.pdf" },
-        { label: "Unspecified", url: "/statics/past-papers/mid/mid-paper-scan.pdf" },
-        { label: "Unspecified", url: "/statics/past-papers/mid/mid-quizzes.pdf" }
+        { label: "Mid", url: "/statics/past-papers/mid/mid-paper-scan.pdf" },
+        { label: "Mid", url: "/statics/past-papers/mid/mid-quizzes.pdf" }
       ],
       final: [
         { label: "2026", url: "/statics/past-papers/final/final-2026.pdf" },
@@ -641,7 +641,7 @@ probability: {
         { label: "2023", url: "/statics/past-papers/final/final-2023.pdf" },
         { label: "Screen", url: "/statics/past-papers/final/final-screens.pdf" },
         { label: "Screen", url: "/statics/past-papers/final/final-screens-2.pdf" },
-        { label: "Unspecified", url: "/statics/past-papers/final/final-paper-scan.pdf" }
+        { label: "Final", url: "/statics/past-papers/final/final-paper-scan.pdf" }
       ]
     } 
   },
