@@ -430,7 +430,52 @@ workshop: {
     coords: { x: 26.91, y: 15.82, w: 5.22, h: 5.6 }, 
     content: {
       titleEn: "Differential Equations", titleAr: "معادلات تفاضلية", credits: 3,
-      books: [], summaries: [], videos: [], mid: [], final: []
+      books: [
+        { label: "Differential Equations Textbook", url: "/differential-equations/books/differential-equations-textbook.pdf", coverUrl: "/BooksCover/differential-equations-textbook.webp" },
+        { label: "Elementary Differential Equations & Boundary Value Problems (Solutions)", url: "/differential-equations/books/elementary-differential-equations-boundary-value-problems-solutions.pdf", coverUrl: "/BooksCover/differential-equations-textbook.webp", isSolution: true },
+      ],
+      summaries: [
+        { label: "Mid Summary – Ameen Sweedan", url: "/differential-equations/summarize/summary-mid-ameen-sweedan.pdf" },
+        { label: "Dr. Jaafar Slides – Solutions", url: "/differential-equations/summarize/slides-solutions-jaafar.pdf" },
+        { label: "Notebook – Dr. Kamel Fleifel", url: "/differential-equations/summarize/notebook-dr-kamel-fleifel.pdf" },
+        { label: "Differential Equations Notebook", url: "/differential-equations/summarize/differential-equations-notebook.pdf" },
+        { label: "Slides – Dr. Jaafar Al-Omari", url: "/differential-equations/summarize/slides-dr-jaafar-al-omari.pdf" },
+        { label: "Slides – Dr. Shureida Al-Omari", url: "/differential-equations/summarize/slides-dr-shureida-al-omari.pdf" },
+        { label: "Integration & Differentiation Laws", url: "/differential-equations/summarize/integration-and-differentiation-laws.pdf" },
+        { label: "Differential Equations Book Summary", url: "/differential-equations/summarize/differential-equations-book-summary.pdf" },
+        { label: "Differential Equations Summary", url: "/differential-equations/summarize/differential-equations-summary.pdf" },
+      ],
+      videos: [],
+      quizzes: [],
+      testBanks: [],
+      mid: [
+        { label: "2014", url: "/differential-equations/past-papers/mid/mid-2014.pdf" },
+        { label: "2015", url: "/differential-equations/past-papers/mid/mid-2015.pdf" },
+        { label: "Summer 2022", url: "/differential-equations/past-papers/mid/mid-summer-2022.pdf" },
+        { label: "2026", url: "/differential-equations/past-papers/mid/mid-2026.pdf" },
+        { label: "2021", url: "/differential-equations/past-papers/mid/mid-2021.pdf" },
+        { label: "2022", url: "/differential-equations/past-papers/mid/mid-2022.pdf" },
+        { label: "Summer 2025", url: "/differential-equations/past-papers/mid/mid-summer-2025.pdf" },
+        { label: "2022 (2)", url: "/differential-equations/past-papers/mid/mid-2022-2.pdf" },
+        { label: "Summer 2024", url: "/differential-equations/past-papers/mid/mid-summer-2024.pdf" },
+        { label: "2024 Semester 1", url: "/differential-equations/past-papers/mid/mid-2024-sem1.pdf" },
+        { label: "2024 Semester 2", url: "/differential-equations/past-papers/mid/mid-2024-sem2.pdf" },
+        { label: "2025 Semester 2", url: "/differential-equations/past-papers/mid/mid-2025-sem2.pdf" },
+        { label: "2023 Semester 1", url: "/differential-equations/past-papers/mid/mid-2023-sem1.pdf" },
+        { label: "2023 Semester 2", url: "/differential-equations/past-papers/mid/mid-2023-sem2.pdf" },
+        { label: "2025 Semester 2 (Makeup)", url: "/differential-equations/past-papers/mid/mid-2025-sem2-makeup.pdf" },
+        { label: "Summer 2026 (2 Models)", url: "/differential-equations/past-papers/mid/mid-summer-2026-two-models.pdf" },
+        { label: "2025 Semester 1", url: "/differential-equations/past-papers/mid/mid-2025-sem1.pdf" },
+      ],
+      final: [
+        { label: "2025", url: "/differential-equations/past-papers/final/final-2025.pdf" },
+        { label: "Summer 2024", url: "/differential-equations/past-papers/final/final-summer-2024.pdf" },
+        { label: "Final Exam", url: "/differential-equations/past-papers/final/final.pdf" },
+        { label: "Final Exam 2", url: "/differential-equations/past-papers/final/final-2.pdf" },
+        { label: "Screens", url: "/differential-equations/past-papers/final/final-screens.pdf" },
+        { label: "Summer 2025 – Dr. Ghalib", url: "/differential-equations/past-papers/final/final-summer-2025-dr-ghalib.pdf" },
+        { label: "2026", url: "/differential-equations/past-papers/final/final-2026.pdf" },
+      ]
     } 
   },
   
@@ -550,7 +595,54 @@ probability: {
     coords: { x: 55.32, y: 3.6, w: 5.12, h: 5.81 }, 
     content: {
       titleEn: "Statics", titleAr: "ستاتيكا", credits: 3,
-      books: [], summaries: [], videos: [], mid: [], final: []
+      books: [
+        { label: "Engineering Mechanics: Statics", url: "/statics/books/engineering-mechanics-statics.pdf", coverUrl: "/BooksCover/engineering-mechanics-statics.webp" },
+        { label: "Engineering Mechanics: Statics (Solutions)", url: "/statics/books/engineering-mechanics-statics-solutions.pdf", coverUrl: "/BooksCover/engineering-mechanics-statics.webp", isSolution: true },
+      ],
+      summaries: [
+        { label: "Mohamad Mazen Summary (2014)", url: "/statics/summarize/summary-mohamad-mazen-2014.pdf" },
+        { label: "Murad Tarman Summary", url: "/statics/summarize/summary-murad-tarman.pdf" },
+        { label: "Mechanical Committee Summary", url: "/statics/summarize/summary-mechanical-committee.pdf" },
+        { label: "Civil Team Summary", url: "/statics/summarize/summary-civil-team.pdf" },
+        { label: "Mohammad Salameh Summary", url: "/statics/summarize/summary-mohammad-salameh.pdf" },
+        {
+          label: "Suggested Questions",
+          type: 'folder',
+          items: [
+              { label: "Chapter 3", url: "/statics/summarize/suggested-questions/statics-ch3.pdf" },
+              { label: "Chapter 4", url: "/statics/summarize/suggested-questions/statics-ch4.pdf" },
+              { label: "Chapter 5", url: "/statics/summarize/suggested-questions/statics-ch5.pdf" },
+              { label: "Chapter 6", url: "/statics/summarize/suggested-questions/statics-ch6.pdf" },
+              { label: "Chapter 7", url: "/statics/summarize/suggested-questions/statics-ch7.pdf" },
+          ]
+        }
+      ],
+      videos: [],
+      quizzes: [],
+      testBanks: [],
+      mid: [
+        { label: "Screens", url: "/statics/past-papers/mid/mid-screens.pdf" },
+        { label: "2025 Semester 2", url: "/statics/past-papers/mid/mid-2025-sem2.pdf" },
+        { label: "2022", url: "/statics/past-papers/mid/mid-2022.pdf" },
+        { label: "2023", url: "/statics/past-papers/mid/mid-2023.pdf" },
+        { label: "Summer 2024", url: "/statics/past-papers/mid/mid-summer-2024.pdf" },
+        { label: "2024 Semester 2", url: "/statics/past-papers/mid/mid-2024-sem2.pdf" },
+        { label: "Summer 2025", url: "/statics/past-papers/mid/mid-summer-2025.pdf" },
+        { label: "2025 Semester 1", url: "/statics/past-papers/mid/mid-2025-sem1.pdf" },
+        { label: "Paper Scan", url: "/statics/past-papers/mid/mid-paper-scan.pdf" },
+        { label: "Mid Quizzes", url: "/statics/past-papers/mid/mid-quizzes.pdf" },
+        { label: "2026", url: "/statics/past-papers/mid/mid-2026.pdf" },
+        { label: "Summer 2026", url: "/statics/past-papers/mid/mid-summer-2026.pdf" },
+        { label: "Screens 2", url: "/statics/past-papers/mid/mid-screens-2.pdf" },
+      ],
+      final: [
+        { label: "Screens", url: "/statics/past-papers/final/final-screens.pdf" },
+        { label: "Summer 2025", url: "/statics/past-papers/final/final-summer-2025.pdf" },
+        { label: "2026", url: "/statics/past-papers/final/final-2026.pdf" },
+        { label: "Screens 2", url: "/statics/past-papers/final/final-screens-2.pdf" },
+        { label: "Paper Scan", url: "/statics/past-papers/final/final-paper-scan.pdf" },
+        { label: "2023", url: "/statics/past-papers/final/final-2023.pdf" },
+      ]
     } 
   },
   
@@ -1122,7 +1214,8 @@ machine_components: {
         { label: "Eng. Yaseen Slides", url: "/Circuit_1/Summaries/Slides_Eng_Yaseen_Circuit1.pdf" },
         { label: "Spark Team Summary", url: "/Circuit_1/Summaries/Summary_Spark_Circuit1.pdf" },
         { label: "Spark Team Summary (New)", url: "/Circuit_1/Summaries/Summary_Spark_New_Circuit1.pdf" },
-        { label: "Zero One Team Summary", url: "/Circuit_1/Summaries/Zero_One_Circuit1.pdf" }
+        { label: "Zero One Team Summary", url: "/Circuit_1/Summaries/Zero_One_Circuit1.pdf" },
+        { label: "Electric Circuits 1 Mid – MAE & Athar", url: "/Circuit_1/Summaries/Electric_Circuits_Mid_1_MAE_Athar.pdf" }
       ], 
 
       quizzes: [
@@ -1686,6 +1779,7 @@ power_electronics: {
         }
       ],
       mid: [
+        { label: "Power 2025 Mid", url: "/power/past papers/mid/Mid_2025_Power-Electronics.pdf" },
         { label: "2017", url: "/power/past papers/mid/Midterm_2017.pdf" },
         { label: "Mid Exams", url: "/power/past papers/Past-Years-Questions_Power-Electronics.pdf" },
         { label: "SPARK Team", url: "/power/past papers/Past-Years-Solved_Power-Electronics_SPARK-Team.pdf" }
@@ -1807,7 +1901,8 @@ power_electronics: {
         { label: "2016 Exam", url: "/plc/pastpapers/plc_pastpaper_04_mid_2016_exam.pdf" },
         { label: "2023", url: "/plc/pastpapers/plc_pastpaper_06_mid_2023.pdf" },
         { label: "2024", url: "/plc/pastpapers/plc_pastpaper_07_mid_2024.pdf" },
-        { label: "2025", url: "/plc/pastpapers/plc_pastpaper_08_mid_2025.pdf" }
+        { label: "2025", url: "/plc/pastpapers/plc_pastpaper_08_mid_2025.pdf" },
+        { label: "PLC Mid 2025", url: "/plc/pastpapers/plc_pastpaper_10_mid_2025_mae.pdf" }
       ], 
       final: [
         { label: "2024", url: "/plc/pastpapers/plc_pastpaper_01_final_2024.pdf" },
@@ -2414,6 +2509,7 @@ mems: {
 
       // 4. Mid Exams (مرتبة تنازلياً)
       mid: [
+        { label: "Protection 2026 Mid", url: "/protection/past_papers/mid_2026.pdf" },
         { label: "2025", url: "/protection/past_papers/mid_2025.pdf" },
         { label: "2025", url: "/protection/past_papers/mid_2025_exam.pdf" },
         { label: "2024", url: "/protection/past_papers/mid_2024.pdf" },
