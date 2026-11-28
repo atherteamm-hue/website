@@ -50,14 +50,14 @@ export const curriculumData: Record<string, Course> = {
         { label: "Dr. Raghda AlSharabati", url: "https://youtube.com/playlist?list=PL2ZbvaoJe0oSXhkaBMp6EuTygRGgAxU5g&si=P7lQBt9BCTraFk97" },
       ], 
       mid: [
-        { label: "Unit 1", url: "/english101/past-papers/mid/mid-unit-1-solved.pdf" },
-        { label: "Unit 2", url: "/english101/past-papers/mid/mid-unit-2-solved.pdf" },
-        { label: "Unit 3", url: "/english101/past-papers/mid/mid-unit-3-solved.pdf" }
+        { label: "Mid", url: "/english101/past-papers/mid/mid-unit-1-solved.pdf" },
+        { label: "Mid", url: "/english101/past-papers/mid/mid-unit-2-solved.pdf" },
+        { label: "Mid", url: "/english101/past-papers/mid/mid-unit-3-solved.pdf" }
       ], 
       final: [
-        { label: "Unit 4", url: "/english101/past-papers/final/final-unit-4-solved.pdf" },
-        { label: "Unit 5", url: "/english101/past-papers/final/final-unit-5-solved.pdf" },
-        { label: "Unit 6", url: "/english101/past-papers/final/final-unit-6-solved.pdf" }
+        { label: "Final", url: "/english101/past-papers/final/final-unit-4-solved.pdf" },
+        { label: "Final", url: "/english101/past-papers/final/final-unit-5-solved.pdf" },
+        { label: "Final", url: "/english101/past-papers/final/final-unit-6-solved.pdf" }
       ]
     } 
   },
@@ -81,13 +81,13 @@ export const curriculumData: Record<string, Course> = {
         { label: "Dr. Raghda AlSharabati", url: "https://youtube.com/playlist?list=PL2ZbvaoJe0oTIivT7eXW0xH6OlhdWFIYp&si=HoR3fwzvHv56c2vj" },
       ], 
       mid: [
-        { label: "Unit 1", url: "/english102/past-papers/mid/mid-unit-1-solved.pdf" },
-        { label: "Unit 2", url: "/english102/past-papers/mid/mid-unit-2-solved.pdf" }
+        { label: "Mid", url: "/english102/past-papers/mid/mid-unit-1-solved.pdf" },
+        { label: "Mid", url: "/english102/past-papers/mid/mid-unit-2-solved.pdf" }
       ], 
       final: [
-        { label: "Unit 3", url: "/english102/past-papers/final/final-unit-3-solved.pdf" },
-        { label: "Unit 4", url: "/english102/past-papers/final/final-unit-4-solved.pdf" },
-        { label: "Unit 5", url: "/english102/past-papers/final/final-unit-5-solved.pdf" }
+        { label: "Final", url: "/english102/past-papers/final/final-unit-3-solved.pdf" },
+        { label: "Final", url: "/english102/past-papers/final/final-unit-4-solved.pdf" },
+        { label: "Final", url: "/english102/past-papers/final/final-unit-5-solved.pdf" }
       ]
     } 
   },
@@ -150,14 +150,14 @@ export const curriculumData: Record<string, Course> = {
         { label: "2021", url: "/Technical Writing/past-papers/mid/midterm-04.pdf" },
         { label: "2020", url: "/Technical Writing/past-papers/mid/midterm-01.pdf" },
         { label: "2020", url: "/Technical Writing/past-papers/mid/midterm-02.pdf" },
-        { label: "screens", url: "/Technical Writing/past-papers/mid/midterm-05.pdf" },
+        { label: "Screen", url: "/Technical Writing/past-papers/mid/midterm-05.pdf" }
       ], 
       
       final: [
         { label: "2020", url: "/Technical Writing/past-papers/final/final-02.pdf" },
-        { label: "screens", url: "/Technical Writing/past-papers/final/final-01.pdf" },
-        { label: "screens", url: "/Technical Writing/past-papers/final/final-03.pdf" },
-        { label: "screens", url: "/Technical Writing/past-papers/final/final-04.pdf" }
+        { label: "Screen", url: "/Technical Writing/past-papers/final/final-01.pdf" },
+        { label: "Screen", url: "/Technical Writing/past-papers/final/final-03.pdf" },
+        { label: "Screen", url: "/Technical Writing/past-papers/final/final-04.pdf" }
       ]
     } 
   },
@@ -177,11 +177,11 @@ nat_edu: {
       summaries: [], 
       videos: [], 
       mid: [
-        { label: "Question Bank", url: "/National Education/past-papers/mid/mid-question-bank.pdf" }
+        { label: "Mid", url: "/National Education/past-papers/mid/mid-question-bank.pdf" }
       ], 
       final: [
-        { label: "2025 Bank", url: "/National Education/past-papers/final/final-2025-bank.pdf" },
-        { label: "Question Bank Screens", url: "/National Education/past-papers/final/final-question-bank-screens.pdf" }
+        { label: "2025", url: "/National Education/past-papers/final/final-2025-bank.pdf" },
+        { label: "Screen", url: "/National Education/past-papers/final/final-question-bank-screens.pdf" }
       ]
     } 
   },
@@ -221,15 +221,15 @@ nat_edu: {
       testBanks: [],
       
       mid: [
-        { label: "Unit 1", url: "/arabic101/past-papers/mid/mid-unit-1-past-years-solved.pdf" },
-        { label: "Unit 2", url: "/arabic101/past-papers/mid/mid-unit-2-past-years-solved.pdf" }
+        { label: "Mid", url: "/arabic101/past-papers/mid/mid-unit-1-past-years-solved.pdf" },
+        { label: "Mid", url: "/arabic101/past-papers/mid/mid-unit-2-past-years-solved.pdf" }
       ], 
       
       final: [
-        { label: "Unit 3", url: "/arabic101/past-papers/final/final-unit-3-solved.pdf" },
-        { label: "Unit 4", url: "/arabic101/past-papers/final/final-unit-4-solved.pdf" },
-        { label: "Unit 5", url: "/arabic101/past-papers/final/final-unit-5-solved.pdf" },
-        { label: "Unit 6", url: "/arabic101/past-papers/final/final-unit-6-solved.pdf" }
+        { label: "Final", url: "/arabic101/past-papers/final/final-unit-3-solved.pdf" },
+        { label: "Final", url: "/arabic101/past-papers/final/final-unit-4-solved.pdf" },
+        { label: "Final", url: "/arabic101/past-papers/final/final-unit-5-solved.pdf" },
+        { label: "Final", url: "/arabic101/past-papers/final/final-unit-6-solved.pdf" }
       ]
     } 
   },
@@ -252,15 +252,15 @@ innovation: {
       ], 
       videos: [], 
       mid: [
-        { label: "2025 Screens", url: "/Innovation-Organized/Past-Papers/Mid/Mid-2025-Screens.pdf" },
-        { label: "Question Bank", url: "/Innovation-Organized/Past-Papers/Mid/Mid-Question-Bank.pdf" },
-        { label: "Review Questions", url: "/Innovation-Organized/Past-Papers/Mid/Mid-Review-Questions.pdf" }
+        { label: "Screen", url: "/Innovation-Organized/Past-Papers/Mid/Mid-2025-Screens.pdf" },
+        { label: "Mid", url: "/Innovation-Organized/Past-Papers/Mid/Mid-Question-Bank.pdf" },
+        { label: "Mid", url: "/Innovation-Organized/Past-Papers/Mid/Mid-Review-Questions.pdf" }
       ], 
       final: [
-        { label: "2025 Screens", url: "/Innovation-Organized/Past-Papers/Final/Final-2025-Screens.pdf" },
-        { label: "Compiled Solved", url: "/Innovation-Organized/Past-Papers/Final/Final-Compiled-Solved.pdf" },
-        { label: "Question Bank", url: "/Innovation-Organized/Past-Papers/Final/Final-Question-Bank.pdf" },
-        { label: "Review Questions", url: "/Innovation-Organized/Past-Papers/Final/Final-Review-Questions.pdf" }
+        { label: "Screen", url: "/Innovation-Organized/Past-Papers/Final/Final-2025-Screens.pdf" },
+        { label: "Final", url: "/Innovation-Organized/Past-Papers/Final/Final-Compiled-Solved.pdf" },
+        { label: "Final", url: "/Innovation-Organized/Past-Papers/Final/Final-Question-Bank.pdf" },
+        { label: "Final", url: "/Innovation-Organized/Past-Papers/Final/Final-Review-Questions.pdf" }
       ]
     } 
   },
@@ -316,13 +316,13 @@ workshop: {
       videos: [], 
       mid: [], 
       final: [
-        { label: "Past Papers 1", url: "/workshop_lab/past papers/Past-Papers_Workshop-1.pdf" },
-        { label: "Past Papers 2", url: "/workshop_lab/past papers/Past-Papers_Workshop-2.pdf" },
-        { label: "Past Papers 3", url: "/workshop_lab/past papers/Past-Papers_Workshop-3.pdf" },
-        { label: "Past Papers 4", url: "/workshop_lab/past papers/Past-Papers_Workshop-4.pdf" },
-        { label: "Past Papers 5", url: "/workshop_lab/past papers/Past-Papers_Workshop-5.pdf" },
-        { label: "Past Papers 6", url: "/workshop_lab/past papers/Past-Papers_Workshop-6.pdf" },
-        { label: "Past Papers 7", url: "/workshop_lab/past papers/Past-Papers_Workshop-7.pdf" }
+        { label: "Final", url: "/workshop_lab/past papers/Past-Papers_Workshop-1.pdf" },
+        { label: "Final", url: "/workshop_lab/past papers/Past-Papers_Workshop-2.pdf" },
+        { label: "Final", url: "/workshop_lab/past papers/Past-Papers_Workshop-3.pdf" },
+        { label: "Final", url: "/workshop_lab/past papers/Past-Papers_Workshop-4.pdf" },
+        { label: "Final", url: "/workshop_lab/past papers/Past-Papers_Workshop-5.pdf" },
+        { label: "Final", url: "/workshop_lab/past papers/Past-Papers_Workshop-6.pdf" },
+        { label: "Final", url: "/workshop_lab/past papers/Past-Papers_Workshop-7.pdf" }
       ]
     } 
   },
@@ -362,9 +362,9 @@ workshop: {
       ], 
       final: [
         { label: "2025", url: "/calc1/past-papers/final/final-2025.pdf" },
-        { label: "2017-2018", url: "/calc1/past-papers/final/final-2017-2018.pdf" },
-        { label: "Final Exam ", url: "/calc1/past-papers/final/final-solved-exam-handwritten.pdf" },
-        { label: "Solutions Scanned (32 Pages)", url: "/calc1/past-papers/final/final-solutions-scanned-32-pages.pdf" }
+        { label: "2017", url: "/calc1/past-papers/final/final-2017-2018.pdf" },
+        { label: "Final", url: "/calc1/past-papers/final/final-solved-exam-handwritten.pdf" },
+        { label: "Final", url: "/calc1/past-papers/final/final-solutions-scanned-32-pages.pdf" }
       ]
     } 
   },
@@ -522,7 +522,7 @@ workshop: {
         { label: "2025", url: "/Numerical Methods/past-papers/mid/mid-2025-summer-solved.pdf" },
         { label: "2025", url: "/Numerical Methods/past-papers/mid/mid-2025-sem2.pdf" },
         { label: "2025", url: "/Numerical Methods/past-papers/mid/mid-2025-sem1.pdf" },
-        { label: "2025 ", url: "/Numerical Methods/past-papers/mid/mid-2025-sem1-key.pdf" },
+        { label: "2025", url: "/Numerical Methods/past-papers/mid/mid-2025-sem1-key.pdf" },
         { label: "2024", url: "/Numerical Methods/past-papers/mid/mid-2024-summer-solved.pdf" },
         { label: "2024", url: "/Numerical Methods/past-papers/mid/mid-2024-solved.pdf" },
         { label: "2024", url: "/Numerical Methods/past-papers/mid/mid-2024-sem1-solved.pdf" },
@@ -533,12 +533,12 @@ workshop: {
       ], 
       
       final: [
-        { label: "2025 ", url: "/Numerical Methods/past-papers/final/final-2025-set2.pdf" },
-        { label: "2025 ", url: "/Numerical Methods/past-papers/final/final-2025-set1.pdf" },
+        { label: "2025", url: "/Numerical Methods/past-papers/final/final-2025-set2.pdf" },
+        { label: "2025", url: "/Numerical Methods/past-papers/final/final-2025-set1.pdf" },
         { label: "2024", url: "/Numerical Methods/past-papers/final/final-2024-summer.pdf" },
         { label: "2024", url: "/Numerical Methods/past-papers/final/final-2024-sem2.pdf" },
         { label: "2023", url: "/Numerical Methods/past-papers/final/final-2023.pdf" },
-        { label: "MCQ Paper", url: "/Numerical Methods/past-papers/final/final-mcq-paper.pdf" }
+        { label: "Final", url: "/Numerical Methods/past-papers/final/final-mcq-paper.pdf" }
       ]
     } 
   },
@@ -691,13 +691,13 @@ physics_1: {
         }
       ],
       mid: [
-        { label: "2023-2024", url: "/physics1/سنوات/Mid Exam 2023-2024 A.pdf" },
-        { label: "2023-2024", url: "/physics1/سنوات/Mid Exam 2023-2024 B.pdf" },
+        { label: "2023", url: "/physics1/سنوات/Mid Exam 2023-2024 A.pdf" },
+        { label: "2023", url: "/physics1/سنوات/Mid Exam 2023-2024 B.pdf" }
       ], 
       final: [
-        { label: "Final Exam", url: "/physics1/سنوات/Final physics.pdf" },
-        { label: "Final Exam", url: "/physics1/سنوات/Physics final exam.pdf" },
-        { label: "Ch5 100 problems", url: "/physics1/سنوات/100_laws_of_motion_practice_questions.pdf" }
+        { label: "Final", url: "/physics1/سنوات/Final physics.pdf" },
+        { label: "Final", url: "/physics1/سنوات/Physics final exam.pdf" },
+        { label: "Final", url: "/physics1/سنوات/100_laws_of_motion_practice_questions.pdf" }
       ]
     } 
   },
@@ -766,13 +766,13 @@ physics_2: {
         { label: "Ahmed Awad", url: "https://youtube.com/playlist?list=PLGfzCRt_uWkeed0GtFGOvXvtkhihL2b2z&si=HRcHAXB3u8EdMUT3" }
       ], 
       mid: [
-        { label: "Mid 2025 Semester 2", url: "/physics2/Past-Papers/Mid/Mid-2025-Semester2.pdf" },
-        { label: "Mid 2026 Semester 2", url: "/physics2/Past-Papers/Mid/Mid-2026-Semester2.pdf" },
-        { label: "Mid Compiled Paper Years", url: "/physics2/Past-Papers/Mid/Mid-Compiled-Paper-Years.pdf" }
+        { label: "2026", url: "/physics2/Past-Papers/Mid/Mid-2026-Semester2.pdf" },
+        { label: "2025", url: "/physics2/Past-Papers/Mid/Mid-2025-Semester2.pdf" },
+        { label: "Mid", url: "/physics2/Past-Papers/Mid/Mid-Compiled-Paper-Years.pdf" }
       ], 
       final: [
-        { label: "Final 2024 Semester 2", url: "/physics2/Past-Papers/Final/Final-2024-Semester2.pdf" },
-        { label: "Final 2026", url: "/physics2/Past-Papers/Final/Final-2026.pdf" }
+        { label: "2026", url: "/physics2/Past-Papers/Final/Final-2026.pdf" },
+        { label: "2024", url: "/physics2/Past-Papers/Final/Final-2024-Semester2.pdf" }
       ]
     } 
   },
@@ -814,23 +814,23 @@ physics_lab: {
       ], 
       mid: [
         { label: "2026", url: "/Physics-Lab/Past-Papers/Mid/Mid-Paper-Scan-2026.pdf" },
-        { label: "2023", url: "/Physics-Lab/Past-Papers/Mid/Mid-2023-Term2.pdf" },
         { label: "2024", url: "/Physics-Lab/Past-Papers/Mid/Mid-2024-Questions.pdf" },
-        { label: "2022 ", url: "/Physics-Lab/Past-Papers/Mid/Mid-2022-Term2.pdf" },
-        { label: "Mid exam", url: "/Physics-Lab/Past-Papers/Mid/Mid-Lab-1B.pdf" },
-        { label: "Mid exam", url: "/Physics-Lab/Past-Papers/Mid/Mid-Paper-New.pdf" },
-        { label: "Screens", url: "/Physics-Lab/Past-Papers/Mid/Mid-Screens-Part-1.pdf" },
-        { label: "Screens", url: "/Physics-Lab/Past-Papers/Mid/Mid-Screens-Part-2.pdf" },
-        { label: "Screens", url: "/Physics-Lab/Past-Papers/Mid/Mid-Screens.pdf" }
+        { label: "2023", url: "/Physics-Lab/Past-Papers/Mid/Mid-2023-Term2.pdf" },
+        { label: "2022", url: "/Physics-Lab/Past-Papers/Mid/Mid-2022-Term2.pdf" },
+        { label: "Screen", url: "/Physics-Lab/Past-Papers/Mid/Mid-Screens-Part-1.pdf" },
+        { label: "Screen", url: "/Physics-Lab/Past-Papers/Mid/Mid-Screens-Part-2.pdf" },
+        { label: "Screen", url: "/Physics-Lab/Past-Papers/Mid/Mid-Screens.pdf" },
+        { label: "Mid", url: "/Physics-Lab/Past-Papers/Mid/Mid-Lab-1B.pdf" },
+        { label: "Mid", url: "/Physics-Lab/Past-Papers/Mid/Mid-Paper-New.pdf" }
       ], 
       final: [
         { label: "2022", url: "/Physics-Lab/Past-Papers/Final/Final-2022-Term2.pdf" },
-        { label: "Final Exam", url: "/Physics-Lab/Past-Papers/Final/Final-Exam-A.pdf" },
-        { label: "Final Exam", url: "/Physics-Lab/Past-Papers/Final/Final-New.pdf" },
-        { label: "Online", url: "/Physics-Lab/Past-Papers/Final/Final-Online.pdf" },
-        { label: "Final Questions", url: "/Physics-Lab/Past-Papers/Final/Final-Questions-Solved.pdf" },
-        { label: "Screens", url: "/Physics-Lab/Past-Papers/Final/Final-Screens-1.pdf" },
-        { label: "Screens", url: "/Physics-Lab/Past-Papers/Final/Final-Screens-2.pdf" }
+        { label: "Screen", url: "/Physics-Lab/Past-Papers/Final/Final-Screens-1.pdf" },
+        { label: "Screen", url: "/Physics-Lab/Past-Papers/Final/Final-Screens-2.pdf" },
+        { label: "Final", url: "/Physics-Lab/Past-Papers/Final/Final-Exam-A.pdf" },
+        { label: "Final", url: "/Physics-Lab/Past-Papers/Final/Final-New.pdf" },
+        { label: "Final", url: "/Physics-Lab/Past-Papers/Final/Final-Online.pdf" },
+        { label: "Final", url: "/Physics-Lab/Past-Papers/Final/Final-Questions-Solved.pdf" }
       ]
     } 
   },
@@ -876,11 +876,11 @@ gen_chemistry: {
       
       // 4. Mid Exams (مرتبة تنازلياً)
       mid: [
+        { label: "Screen", url: "/Chemistry/Past-Papers/Mid/Mid-Screens-Solved.pdf" },
         { label: "2018", url: "/Chemistry/Past-Papers/Mid/Mid-2018-Semester1.pdf" },
-        { label: "Screens", url: "/Chemistry/Past-Papers/Mid/Mid-Screens-Solved.pdf" },
-        { label: "Online", url: "/Chemistry/Past-Papers/Mid/Mid-Online-Questions.pdf" },
-        { label: "Online", url: "/Chemistry/Past-Papers/Mid/Mid-Question-Bank.pdf" },
-        { label: "Online", url: "/Chemistry/Past-Papers/Mid/Mid-Compiled-Question-Bank.pdf" }
+        { label: "Mid", url: "/Chemistry/Past-Papers/Mid/Mid-Online-Questions.pdf" },
+        { label: "Mid", url: "/Chemistry/Past-Papers/Mid/Mid-Question-Bank.pdf" },
+        { label: "Mid", url: "/Chemistry/Past-Papers/Mid/Mid-Compiled-Question-Bank.pdf" }
       ], 
       
       // 5. Final Exams (مرتبة تنازلياً)
@@ -889,10 +889,10 @@ gen_chemistry: {
         { label: "2023", url: "/Chemistry/Past-Papers/Final/Final-2023-Paper-3.pdf" },
         { label: "2023", url: "/Chemistry/Past-Papers/Final/Final-2023-Paper-2.pdf" },
         { label: "2016", url: "/Chemistry/Past-Papers/Final/Final-2016-Semester1.pdf" },
-        { label: "2011-2014", url: "/Chemistry/Past-Papers/Final/Final-2011-2014.pdf" },
-        { label: "Final Exam ", url: "/Chemistry/Past-Papers/Final/Final-Paper-1.pdf" },
-        { label: "Part 3 Compilation", url: "/Chemistry/Past-Papers/Final/Final-Paper-Part-3-Compilation.pdf" },
-        { label: "Online", url: "/Chemistry/Past-Papers/Final/Final-Electronic-Part-1-Compilation.pdf" }
+        { label: "2011", url: "/Chemistry/Past-Papers/Final/Final-2011-2014.pdf" },
+        { label: "Final", url: "/Chemistry/Past-Papers/Final/Final-Paper-1.pdf" },
+        { label: "Final", url: "/Chemistry/Past-Papers/Final/Final-Paper-Part-3-Compilation.pdf" },
+        { label: "Final", url: "/Chemistry/Past-Papers/Final/Final-Electronic-Part-1-Compilation.pdf" }
       ]
     } 
   },
@@ -940,19 +940,19 @@ chem_lab: {
         { label: "2022", url: "/Chemistry-Lab/Past-Papers/Mid/Mid-2022-2.pdf" },
         { label: "2022", url: "/Chemistry-Lab/Past-Papers/Mid/Mid-2022.pdf" },
         { label: "2021", url: "/Chemistry-Lab/Past-Papers/Mid/Mid-2021.pdf" },
-        { label: "Mid Exams", url: "/Chemistry-Lab/Past-Papers/Mid/Mid-Compiled-Years.pdf" },
-        { label: "Screens", url: "/Chemistry-Lab/Past-Papers/Mid/Mid-Screens.pdf" }
+        { label: "Screen", url: "/Chemistry-Lab/Past-Papers/Mid/Mid-Screens.pdf" },
+        { label: "Mid", url: "/Chemistry-Lab/Past-Papers/Mid/Mid-Compiled-Years.pdf" }
       ], 
       final: [
         { label: "2025", url: "/Chemistry-Lab/Past-Papers/Final/Final-2025.pdf" },
         { label: "2024", url: "/Chemistry-Lab/Past-Papers/Final/Final-2024.pdf" },
         { label: "2023", url: "/Chemistry-Lab/Past-Papers/Final/Final-2023.pdf" },
-        { label: "Final Exam", url: "/Chemistry-Lab/Past-Papers/Final/Final-Paper-2.pdf" },
-        { label: "Final Exams", url: "/Chemistry-Lab/Past-Papers/Final/Final-Compiled-Years.pdf" },
-        { label: "Final Exams", url: "/Chemistry-Lab/Past-Papers/Final/Final-Lab-Questions-1.pdf" },
-        { label: "Final Exams", url: "/Chemistry-Lab/Past-Papers/Final/Final-Lab-Questions-2.pdf" },
-        { label: "Final Exams", url: "/Chemistry-Lab/Past-Papers/Final/Final-Question-Bank.pdf" },
-        { label: "Screens", url: "/Chemistry-Lab/Past-Papers/Final/Final-Screens.pdf" }
+        { label: "Screen", url: "/Chemistry-Lab/Past-Papers/Final/Final-Screens.pdf" },
+        { label: "Final", url: "/Chemistry-Lab/Past-Papers/Final/Final-Paper-2.pdf" },
+        { label: "Final", url: "/Chemistry-Lab/Past-Papers/Final/Final-Compiled-Years.pdf" },
+        { label: "Final", url: "/Chemistry-Lab/Past-Papers/Final/Final-Lab-Questions-1.pdf" },
+        { label: "Final", url: "/Chemistry-Lab/Past-Papers/Final/Final-Lab-Questions-2.pdf" },
+        { label: "Final", url: "/Chemistry-Lab/Past-Papers/Final/Final-Question-Bank.pdf" }
       ]
     } 
   },
@@ -985,11 +985,11 @@ cpp: {
       ], 
       mid: [
         { label: "2025", url: "/CPP/past-papers/mid/mid-2025-solved.pdf" },
-        { label: "Paper exam", url: "/CPP/past-papers/mid/mid-paper-scan.pdf" }
+        { label: "Mid", url: "/CPP/past-papers/mid/mid-paper-scan.pdf" }
       ], 
       final: [
         { label: "2025", url: "/CPP/past-papers/final/final-2025-solved.pdf" },
-        { label: "screens", url: "/CPP/past-papers/final/final-past-years.pdf" }
+        { label: "Screen", url: "/CPP/past-papers/final/final-past-years.pdf" }
       ]
     } 
   },
@@ -1027,8 +1027,8 @@ cpp: {
         { label: "2025", url: "/digital logic design/pastpapers/pastpaper_14.pdf" },
         { label: "2025", url: "/digital logic design/pastpapers/pastpaper_01.pdf" },
         { label: "2023", url: "/digital logic design/pastpapers/pastpaper_13.pdf" },
-        { label: "screens", url: "/digital logic design/pastpapers/pastpaper_03.pdf" },
-        { label: "screens", url: "/digital logic design/pastpapers/pastpaper_04.pdf" },
+        { label: "Screen", url: "/digital logic design/pastpapers/pastpaper_03.pdf" },
+        { label: "Screen", url: "/digital logic design/pastpapers/pastpaper_04.pdf" },
         { label: "2017", url: "/digital logic design/pastpapers/pastpaper_06.pdf" },
         { label: "2017", url: "/digital logic design/pastpapers/pastpaper_11.pdf" },
         { label: "2016", url: "/digital logic design/pastpapers/pastpaper_10.pdf" },
@@ -1039,7 +1039,7 @@ cpp: {
         { label: "2025", url: "/digital logic design/pastpapers/pastpaper_08.pdf" },
         { label: "2016", url: "/digital logic design/pastpapers/pastpaper_05.pdf" },
         { label: "2015", url: "/digital logic design/pastpapers/pastpaper_09.pdf" },
-        { label: "Final exam", url: "/digital logic design/pastpapers/pastpaper_12.pdf" }
+        { label: "Final", url: "/digital logic design/pastpapers/pastpaper_12.pdf" }
       ]
     } 
   },
@@ -1095,10 +1095,10 @@ linear_algebra: {
       ],
       
       final: [
-        { label: "2023-2024", url: "/linear/Past-Papers/Final/Final-2023-2024-Term1.pdf" },
+        { label: "2023", url: "/linear/Past-Papers/Final/Final-2023-2024-Term1.pdf" },
         { label: "2023", url: "/linear/Past-Papers/Final/Final-2023-Term1.pdf" },
-        { label: "Final Exam", url: "/linear/Past-Papers/Final/Final-Undated-1.pdf" },
-        { label: "Final Exam", url: "/linear/Past-Papers/Final/Final-Undated-2.pdf" }
+        { label: "Final", url: "/linear/Past-Papers/Final/Final-Undated-1.pdf" },
+        { label: "Final", url: "/linear/Past-Papers/Final/Final-Undated-2.pdf" }
       ]
     } 
   },
@@ -1236,20 +1236,20 @@ machine_components: {
         { label: "2025", url: "/Circuit_1/PastPapers/Mid_2025_Circuit1.pdf" },
         { label: "2025", url: "/Circuit_1/PastPapers/Mid_2025_Alt_Circuit1.pdf" },
         { label: "2025", url: "/Circuit_1/PastPapers/Mid_2025_Sem1_Circuit1.pdf" },
-        { label: "Makeup 2025", url: "/Circuit_1/PastPapers/Mid_Makeup_2025_Circuit1.pdf" },
+        { label: "2025", url: "/Circuit_1/PastPapers/Mid_Makeup_2025_Circuit1.pdf" },
         { label: "2024", url: "/Circuit_1/PastPapers/Mid_2024_Circuit1.pdf" },
         { label: "2024", url: "/Circuit_1/PastPapers/Mid_2024_Summer_Circuit1.pdf" },
         { label: "2023", url: "/Circuit_1/PastPapers/Mid_2023_Circuit1.pdf" },
-        { label: "Screens (2020-2021)", url: "/Circuit_1/PastPapers/Mid_Screens_2020-2021_Circuit1.pdf" },
+        { label: "Screen", url: "/Circuit_1/PastPapers/Mid_Screens_2020-2021_Circuit1.pdf" },
         { label: "2015", url: "/Circuit_1/PastPapers/Mid_2015_Circuit1.pdf" },
         { label: "2014", url: "/Circuit_1/PastPapers/Mid_2014_Circuit1.pdf" },
-        { label: "Mid Exam", url: "/Circuit_1/PastPapers/Mid_Exam_Circuit1.pdf" },
-        { label: "Mid Exam", url: "/Circuit_1/PastPapers/Mid_Exam_Circuit1_2.pdf" }
+        { label: "Mid", url: "/Circuit_1/PastPapers/Mid_Exam_Circuit1.pdf" },
+        { label: "Mid", url: "/Circuit_1/PastPapers/Mid_Exam_Circuit1_2.pdf" }
       ], 
       
       final: [
-        { label: " 2024", url: "/Circuit_1/PastPapers/Final_2024_Circuit1.pdf" },
-        { label: "2015-2018", url: "/Circuit_1/PastPapers/Final_2015-2018_Circuit1.pdf" }
+        { label: "2024", url: "/Circuit_1/PastPapers/Final_2024_Circuit1.pdf" },
+        { label: "2015", url: "/Circuit_1/PastPapers/Final_2015-2018_Circuit1.pdf" }
       ]
     } 
   },
@@ -1331,17 +1331,17 @@ machine_components: {
         { label: "2024", url: "/Circuit_2/PastPapers/Mid_Exam_2024_Circuit2.pdf" },
         { label: "2023", url: "/Circuit_2/PastPapers/Mid_Exam_2023_Circuit2.pdf" },
         { label: "2023", url: "/Circuit_2/PastPapers/Mid_2023_Circuit2.pdf" },
-        { label: "2023 ", url: "/Circuit_2/PastPapers/Mid_2023_Alt_Circuit2.pdf" },
+        { label: "2023", url: "/Circuit_2/PastPapers/Mid_2023_Alt_Circuit2.pdf" },
         { label: "2022", url: "/Circuit_2/PastPapers/Mid_2022_Circuit2.pdf" },
         { label: "2019", url: "/Circuit_2/PastPapers/Mid_2019_Circuit2.pdf" },
         { label: "2016", url: "/Circuit_2/PastPapers/Mid_2016_Circuit2.pdf" },
-        { label: "Mid Exam", url: "/Circuit_2/PastPapers/Mid_Exam_Circuit2.pdf" }
+        { label: "Mid", url: "/Circuit_2/PastPapers/Mid_Exam_Circuit2.pdf" }
       ], 
       
       final: [
         { label: "2023", url: "/Circuit_2/PastPapers/Final_2023_Circuit2.pdf" },
         { label: "2022", url: "/Circuit_2/PastPapers/Final_2022_Circuit2.pdf" },
-        { label: "Final Exam", url: "/Circuit_2/PastPapers/Final_Circuit2.pdf" }
+        { label: "Final", url: "/Circuit_2/PastPapers/Final_Circuit2.pdf" }
       ]
     } 
   },
@@ -1363,7 +1363,7 @@ machine_components: {
       mid: [], // فارغ
       
       final: [
-        { label: "Final Screens", url: "/Lab_Circuit/Lab_Screens_Final.pdf" }
+        { label: "Screen", url: "/Lab_Circuit/Lab_Screens_Final.pdf" }
       ]
     } 
   },
@@ -1408,17 +1408,17 @@ machine_components: {
       mid: [
         { label: "2025", url: "/Signal/pastpapers/midterms/ميد 2025_.pdf" },
         { label: "2024", url: "/Signal/pastpapers/midterms/ميد 2024_.pdf" },
-        { label: "2023 ", url: "/Signal/pastpapers/midterms/Signal Midterm 2023.pdf" },
-        { label: "2023 ", url: "/Signal/pastpapers/midterms/امتحان ميد 2023_.pdf" },
-        { label: "2023 ", url: "/Signal/pastpapers/midterms/ميد 2023_.pdf" },
-        { label: "2008", url: "/Signal/pastpapers/midterms/ميد 2008_.pdf" },
-        { label: "2008", url: "/Signal/pastpapers/midterms/Midterm 2008.pdf" },
-        { label: "2006", url: "/Signal/pastpapers/midterms/Midterm 2006.pdf" },
-        { label: "2005 ", url: "/Signal/pastpapers/midterms/Exam Midterm 2005.pdf" },
-        { label: "2005 ", url: "/Signal/pastpapers/midterms/Midterm 2005.pdf" },
-        { label: "2005", url: "/Signal/pastpapers/midterms/Midterm Exam 2005.pdf" },
-        { label: "2004", url: "/Signal/pastpapers/midterms/Midterm 2004.pdf" },
-        { label: "2004", url: "/Signal/pastpapers/midterms/Midterm Exam 2004.pdf" }
+        { label: "2023", url: "/Signal/pastpapers/midterms/Signal Midterm 2023.pdf" },
+        { label: "2023", url: "/Signal/pastpapers/midterms/امتحان ميد 2023_.pdf" },
+        { label: "2023", url: "/Signal/pastpapers/midterms/ميد 2023_.pdf" },
+        { label: "Mid", url: "/Signal/pastpapers/midterms/ميد 2008_.pdf" },
+        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm 2008.pdf" },
+        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm 2006.pdf" },
+        { label: "Mid", url: "/Signal/pastpapers/midterms/Exam Midterm 2005.pdf" },
+        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm 2005.pdf" },
+        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm Exam 2005.pdf" },
+        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm 2004.pdf" },
+        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm Exam 2004.pdf" }
       ], 
       
       // 5. Final Exams (مرتبة تنازلياً)
@@ -1513,21 +1513,21 @@ machine_components: {
 
       mid: [
         { label: "2026", url: "/communication/pastpapers/Mids/Mid_2026.pdf" },
-        { label: "25-26", url: "/communication/pastpapers/Mids/Mid_25-26_1st_Semester_MAE.pdf" }, 
         { label: "2025", url: "/communication/pastpapers/Mids/Mid_2025.pdf" },
         { label: "2024", url: "/communication/pastpapers/Mids/Mid_2024.pdf" },
         { label: "2024", url: "/communication/pastpapers/Mids/Mid_Exam_2024.pdf" },
         { label: "2023", url: "/communication/pastpapers/Mids/Mid_T2_2023.pdf" },
         { label: "2023", url: "/communication/pastpapers/Mids/Mid_T3_2023.pdf" },
         { label: "2023", url: "/communication/pastpapers/Mids/Mid_2023.pdf" },
-        { label: "22-23", url: "/communication/pastpapers/Mids/Mid_Fall_2022-23.pdf" },
-        { label: "2022 ", url: "/communication/pastpapers/Mids/Mid_2022_Additional.pdf" } 
+        { label: "2022", url: "/communication/pastpapers/Mids/Mid_2022_Additional.pdf" },
+        { label: "Mid", url: "/communication/pastpapers/Mids/Mid_25-26_1st_Semester_MAE.pdf" },
+        { label: "Mid", url: "/communication/pastpapers/Mids/Mid_Fall_2022-23.pdf" }
       ], 
       
       final: [
         { label: "2026", url: "/communication/pastpapers/Finals/Final_Exam_2026.pdf" },
         { label: "2026", url: "/communication/pastpapers/Finals/Final_Summer_2026.pdf" },
-        { label: "2024-25", url: "/communication/pastpapers/Finals/Final_Summer_2024-25.pdf" },
+        { label: "2024", url: "/communication/pastpapers/Finals/Final_Summer_2024-25.pdf" },
         { label: "2023", url: "/communication/pastpapers/Finals/Final_T3_2023_Version1.pdf" },
         { label: "2023", url: "/communication/pastpapers/Finals/Final_T3_2023_Version2.pdf" },
         { label: "2023", url: "/communication/pastpapers/Finals/Final_T3_2023_Version3.pdf" },
@@ -1574,12 +1574,12 @@ control: {
       mid: [
         { label: "2025", url: "/control/past papers/mid/Midterm_2025.pdf" },
         { label: "2016", url: "/control/past papers/mid/Midterm_2016.pdf" },
-        { label: "MAE", url: "/control/past papers/mid/Midterm_Control-Systems_MAE.pdf" },
-        { label: "SPARK team", url: "/control/past papers/mid/Past-Years-Solved_Control-Systems_SPARK-Team.pdf" }
+        { label: "Mid", url: "/control/past papers/mid/Midterm_Control-Systems_MAE.pdf" },
+        { label: "Mid", url: "/control/past papers/mid/Past-Years-Solved_Control-Systems_SPARK-Team.pdf" }
       ], 
       final: [
-        { label: "MAE", url: "/control/past papers/final/Final_Control-Systems_MAE.pdf" },
-        { label: "SPARK team", url: "/control/past papers/final/Past-Years-Solved_Control-Systems_SPARK-Team.pdf" }
+        { label: "Final", url: "/control/past papers/final/Final_Control-Systems_MAE.pdf" },
+        { label: "Final", url: "/control/past papers/final/Past-Years-Solved_Control-Systems_SPARK-Team.pdf" }
       ]
     } 
   },
@@ -1601,20 +1601,20 @@ control_lab: {
       ], 
       videos: [], 
       mid: [
-        { label: "2024-2025", url: "/Control Lab/past-papers/mid/mid-2024-2025-solved.pdf" },
-        { label: "Mid Exam", url: "/Control Lab/past-papers/mid/mid-izd9-1.pdf" },
-        { label: "Mid Exam", url: "/Control Lab/past-papers/mid/mid-izd9-2.pdf" },
-        { label: "Mid Exam", url: "/Control Lab/past-papers/mid/mid-izd9-3.pdf" },
-        { label: "Mid Exam", url: "/Control Lab/past-papers/mid/mid-paper-1.pdf" },
-        { label: "Mid Exam", url: "/Control Lab/past-papers/mid/mid-paper-2.pdf" },
-        { label: "Mid Past Years", url: "/Control Lab/past-papers/mid/mid-past-years.pdf" }
+        { label: "2024", url: "/Control Lab/past-papers/mid/mid-2024-2025-solved.pdf" },
+        { label: "Mid", url: "/Control Lab/past-papers/mid/mid-izd9-1.pdf" },
+        { label: "Mid", url: "/Control Lab/past-papers/mid/mid-izd9-2.pdf" },
+        { label: "Mid", url: "/Control Lab/past-papers/mid/mid-izd9-3.pdf" },
+        { label: "Mid", url: "/Control Lab/past-papers/mid/mid-paper-1.pdf" },
+        { label: "Mid", url: "/Control Lab/past-papers/mid/mid-paper-2.pdf" },
+        { label: "Mid", url: "/Control Lab/past-papers/mid/mid-past-years.pdf" }
       ], 
       final: [
-        { label: "2024-2025", url: "/Control Lab/past-papers/final/final-2024-2025-solved.pdf" },
-        { label: "Final Exam", url: "/Control Lab/past-papers/final/final-paper-1.pdf" },
-        { label: "Final Exam", url: "/Control Lab/past-papers/final/final-paper-2.pdf" },
-        { label: "Final Exam", url: "/Control Lab/past-papers/final/final-paper-3.pdf" },
-        { label: "Final Exam", url: "/Control Lab/past-papers/final/final-paper-4.pdf" }
+        { label: "2024", url: "/Control Lab/past-papers/final/final-2024-2025-solved.pdf" },
+        { label: "Final", url: "/Control Lab/past-papers/final/final-paper-1.pdf" },
+        { label: "Final", url: "/Control Lab/past-papers/final/final-paper-2.pdf" },
+        { label: "Final", url: "/Control Lab/past-papers/final/final-paper-3.pdf" },
+        { label: "Final", url: "/Control Lab/past-papers/final/final-paper-4.pdf" }
       ]
     } 
   },
@@ -1676,7 +1676,7 @@ control_lab: {
       final: [
         { label: "2025", url: "/electronics1/past_papers/final_2025.pdf" },
         { label: "2024", url: "/electronics1/past_papers/final_2024.pdf" },
-        { label: "Screens", url: "/electronics1/past_papers/screens_final.pdf" }
+        { label: "Screen", url: "/electronics1/past_papers/screens_final.pdf" }
       ]
     } 
   },
@@ -1701,13 +1701,13 @@ electronics_1_lab: {
       ], 
       videos: [], 
       mid: [
-        { label: "2019-2020", url: "/Electronics Lab/past-papers/mid/mid-2019-2020.pdf" },
-        { label: "2020-2021", url: "/Electronics Lab/past-papers/mid/mid-2020-2021.pdf" },
-        { label: "Mid Exam", url: "/Electronics Lab/past-papers/mid/mid-paper.pdf" }
+        { label: "2020", url: "/Electronics Lab/past-papers/mid/mid-2020-2021.pdf" },
+        { label: "2019", url: "/Electronics Lab/past-papers/mid/mid-2019-2020.pdf" },
+        { label: "Mid", url: "/Electronics Lab/past-papers/mid/mid-paper.pdf" }
       ], 
       final: [
-        { label: "2020–2021", url: "/Electronics Lab/past-papers/final/final-2020-2021.pdf" },
-        { label: "Final Exam", url: "/Electronics Lab/past-papers/final/final-lab-electronics.pdf" }
+        { label: "2020", url: "/Electronics Lab/past-papers/final/final-2020-2021.pdf" },
+        { label: "Final", url: "/Electronics Lab/past-papers/final/final-lab-electronics.pdf" }
       ]
     } 
   },
@@ -1779,13 +1779,13 @@ power_electronics: {
         }
       ],
       mid: [
-        { label: "Power 2025 Mid", url: "/power/past papers/mid/Mid_2025_Power-Electronics.pdf" },
+        { label: "2025", url: "/power/past papers/mid/Mid_2025_Power-Electronics.pdf" },
         { label: "2017", url: "/power/past papers/mid/Midterm_2017.pdf" },
-        { label: "Mid Exams", url: "/power/past papers/Past-Years-Questions_Power-Electronics.pdf" },
-        { label: "SPARK Team", url: "/power/past papers/Past-Years-Solved_Power-Electronics_SPARK-Team.pdf" }
+        { label: "Mid", url: "/power/past papers/Past-Years-Questions_Power-Electronics.pdf" },
+        { label: "Mid", url: "/power/past papers/Past-Years-Solved_Power-Electronics_SPARK-Team.pdf" }
       ], 
       final: [
-        { label: "SPARK Team", url: "/power/past papers/Past-Years-Solved_Power-Electronics_SPARK-Team.pdf" }
+        { label: "Final", url: "/power/past papers/Past-Years-Solved_Power-Electronics_SPARK-Team.pdf" }
       ]
     } 
   },
@@ -1846,7 +1846,7 @@ power_electronics: {
         { label: "2023", url: "/electric-machines-1/past_papers/05_ميد-2023.pdf" }
       ], 
       final: [
-        { label: "Screens", url: "/electric-machines-1/past_papers/02_شاشات-سبارك.pdf" },
+        { label: "Screen", url: "/electric-machines-1/past_papers/02_شاشات-سبارك.pdf" },
         { label: "2010", url: "/electric-machines-1/past_papers/03_فاينل-2010.pdf" }
       ]
     } 
@@ -1897,18 +1897,18 @@ power_electronics: {
       videos: [], 
       quizzes: [],
       mid: [
-        { label: "2016", url: "/plc/pastpapers/plc_pastpaper_05_mid_2016.pdf" },
-        { label: "2016 Exam", url: "/plc/pastpapers/plc_pastpaper_04_mid_2016_exam.pdf" },
-        { label: "2023", url: "/plc/pastpapers/plc_pastpaper_06_mid_2023.pdf" },
-        { label: "2024", url: "/plc/pastpapers/plc_pastpaper_07_mid_2024.pdf" },
         { label: "2025", url: "/plc/pastpapers/plc_pastpaper_08_mid_2025.pdf" },
-        { label: "PLC Mid 2025", url: "/plc/pastpapers/plc_pastpaper_10_mid_2025_mae.pdf" }
+        { label: "2025", url: "/plc/pastpapers/plc_pastpaper_10_mid_2025_mae.pdf" },
+        { label: "2024", url: "/plc/pastpapers/plc_pastpaper_07_mid_2024.pdf" },
+        { label: "2023", url: "/plc/pastpapers/plc_pastpaper_06_mid_2023.pdf" },
+        { label: "2016", url: "/plc/pastpapers/plc_pastpaper_05_mid_2016.pdf" },
+        { label: "2016", url: "/plc/pastpapers/plc_pastpaper_04_mid_2016_exam.pdf" }
       ], 
       final: [
         { label: "2024", url: "/plc/pastpapers/plc_pastpaper_01_final_2024.pdf" },
-        { label: "MCQs", url: "/plc/pastpapers/plc_pastpaper_02_final_mcqs.pdf" },
-        { label: "Screens", url: "/plc/pastpapers/plc_pastpaper_03_final_screens.pdf" },
-        { label: "Mahmoud Final", url: "/plc/pastpapers/plc_pastpaper_09_final_mahmoud.pdf" }
+        { label: "Screen", url: "/plc/pastpapers/plc_pastpaper_03_final_screens.pdf" },
+        { label: "Final", url: "/plc/pastpapers/plc_pastpaper_02_final_mcqs.pdf" },
+        { label: "Final", url: "/plc/pastpapers/plc_pastpaper_09_final_mahmoud.pdf" }
       ]
     } 
   },
@@ -1932,7 +1932,7 @@ plc_lab: {
       videos: [], 
       mid: [], 
       final: [
-        { label: "Final Exam", url: "/PLC Lab/past-papers/final/final-electronic-exam.pdf" }
+        { label: "Final", url: "/PLC Lab/past-papers/final/final-electronic-exam.pdf" }
       ]
     } 
   },
@@ -2003,17 +2003,17 @@ plc_lab: {
         { label: "2022", url: "/assembly/pastpapers/midterm/Midterm_2022.pdf" },
         { label: "2022", url: "/assembly/pastpapers/midterm/Midterm_2022_Copy.pdf" },
         { label: "2021", url: "/assembly/pastpapers/midterm/Midterm_2021.pdf" },
-        { label: "Screens", url: "/assembly/pastpapers/midterm/Midterm_Moodle_Quiz_Screens.pdf" },
+        { label: "Screen", url: "/assembly/pastpapers/midterm/Midterm_Moodle_Quiz_Screens.pdf" },
         { label: "2018", url: "/assembly/pastpapers/midterm/Midterm_2018.pdf" },
         { label: "2016", url: "/assembly/pastpapers/midterm/Midterm_2016.pdf" }
       ], 
       final: [
         { label: "2025", url: "/assembly/pastpapers/final/Final_2025.pdf" },
         { label: "2023", url: "/assembly/pastpapers/final/Final_2023.pdf" },
-        { label: "2022 ", url: "/assembly/pastpapers/final/Final_2022_Arab_Academy.pdf" },
-        { label: "2022 ", url: "/assembly/pastpapers/final/Final_2022_El_Soor.pdf" },
-        { label: " Screens", url: "/assembly/pastpapers/final/Final_Moodle_Quiz_Screens.pdf" },
-        { label: "Final Exam", url: "/assembly/pastpapers/final/Final_Undated.pdf" }
+        { label: "2022", url: "/assembly/pastpapers/final/Final_2022_Arab_Academy.pdf" },
+        { label: "2022", url: "/assembly/pastpapers/final/Final_2022_El_Soor.pdf" },
+        { label: "Screen", url: "/assembly/pastpapers/final/Final_Moodle_Quiz_Screens.pdf" },
+        { label: "Final", url: "/assembly/pastpapers/final/Final_Undated.pdf" }
       ]
     } 
   },
@@ -2069,16 +2069,16 @@ assembly_lab: {
         { label: "Omar Eid", url: "https://youtube.com/playlist?list=PLF1ZTFPI256E&si=At61KLwEFrMCNOmk" }
       ], 
       mid: [
-        { label: "Mid 2023", url: "/aseembly_lab/past papers/mid/Midterm_2023.pdf" },
-        { label: "Mid Exam", url: "/aseembly_lab/past papers/mid/Midterm_Scanned.pdf" }
+        { label: "2023", url: "/aseembly_lab/past papers/mid/Midterm_2023.pdf" },
+        { label: "Mid", url: "/aseembly_lab/past papers/mid/Midterm_Scanned.pdf" }
       ], 
       final: [
-        { label: "Final 2023", url: "/aseembly_lab/past papers/final/Final_2023.pdf" },
-        { label: "Final 2024", url: "/aseembly_lab/past papers/final/Final_2024.pdf" },
-        { label: "Final 2022", url: "/aseembly_lab/past papers/final/Final_2022.pdf" },
-        { label: "Final 2022 ", url: "/aseembly_lab/past papers/final/Final_2022_copy2.pdf" },
-        { label: "Final Exam", url: "/aseembly_lab/past papers/final/Final_Microprocessor-Systems-Lab_2023-2024.pdf" },
-        { label: "Final Exam", url: "/aseembly_lab/past papers/final/Final_Scanned.pdf" }
+        { label: "2024", url: "/aseembly_lab/past papers/final/Final_2024.pdf" },
+        { label: "2024", url: "/aseembly_lab/past papers/final/Final_Microprocessor-Systems-Lab_2023-2024.pdf" },
+        { label: "2023", url: "/aseembly_lab/past papers/final/Final_2023.pdf" },
+        { label: "2022", url: "/aseembly_lab/past papers/final/Final_2022.pdf" },
+        { label: "2022", url: "/aseembly_lab/past papers/final/Final_2022_copy2.pdf" },
+        { label: "Final", url: "/aseembly_lab/past papers/final/Final_Scanned.pdf" }
       ]
     } 
   },
@@ -2122,12 +2122,12 @@ industrial_processes: {
         }
       ],
       mid: [
-        { label: "2024 ", url: "/process control/past-papers/mid/mid-2024-scan.jpg" },
+        { label: "2024", url: "/process control/past-papers/mid/mid-2024-scan.jpg" },
         { label: "2021", url: "/process control/past-papers/mid/mid-2021.pdf" },
         { label: "2016", url: "/process control/past-papers/mid/mid-2016.pdf" }
       ], 
       final: [
-        { label: "50 Questions", url: "/process control/past-papers/final/final-50-questions.pdf" }
+        { label: "Final", url: "/process control/past-papers/final/final-50-questions.pdf" }
       ]
     } 
   },
@@ -2148,8 +2148,8 @@ industrial_processes_Lab: {
       ], 
       videos: [], 
       mid: [
-        { label: "Mid Exam", url: "/Process Control Lab/past-papers/mid/mid-paper-page1.jpg" },
-        { label: "Mid Exam", url: "/Process Control Lab/past-papers/mid/mid-paper-page2.jpg" }
+        { label: "Mid", url: "/Process Control Lab/past-papers/mid/mid-paper-page1.jpg" },
+        { label: "Mid", url: "/Process Control Lab/past-papers/mid/mid-paper-page2.jpg" }
       ], 
       final: [
         { label: "2026", url: "/Process Control Lab/past-papers/final/final-2026-page1-alt-photo.jpeg" },
@@ -2271,17 +2271,17 @@ electric_drive: {
         }
       ],
       mid: [
-        { label: "2022", url: "/Electrical-Drives/Past-Papers/Mid/Mid-2022-Solved.pdf" },
-        { label: "2023", url: "/Electrical-Drives/Past-Papers/Mid/Mid-2023-Semester2.pdf" },
-        { label: "2024", url: "/Electrical-Drives/Past-Papers/Mid/Mid-2024-Semester1.pdf" },
         { label: "2025", url: "/Electrical-Drives/Past-Papers/Mid/Mid-2025.pdf" },
-        { label: "Mid Compiled Questions", url: "/Electrical-Drives/Past-Papers/Mid/Mid-Compiled-Questions-New.pdf" },
-        { label: "Mid Compiled Questions", url: "/Electrical-Drives/Past-Papers/Mid/Mid-Compiled-Questions.pdf" }
+        { label: "2024", url: "/Electrical-Drives/Past-Papers/Mid/Mid-2024-Semester1.pdf" },
+        { label: "2023", url: "/Electrical-Drives/Past-Papers/Mid/Mid-2023-Semester2.pdf" },
+        { label: "2022", url: "/Electrical-Drives/Past-Papers/Mid/Mid-2022-Solved.pdf" },
+        { label: "Mid", url: "/Electrical-Drives/Past-Papers/Mid/Mid-Compiled-Questions-New.pdf" },
+        { label: "Mid", url: "/Electrical-Drives/Past-Papers/Mid/Mid-Compiled-Questions.pdf" }
       ], 
       final: [
-        { label: "Final Exam ", url: "/Electrical-Drives/Past-Papers/Final/Final-Exam-A.pdf" },
-        { label: "Final Questions", url: "/Electrical-Drives/Past-Papers/Final/Final-Questions.pdf" },
-        { label: "Final Questions", url: "/Electrical-Drives/Past-Papers/Final/Final-Solutions.pdf" }
+        { label: "Final", url: "/Electrical-Drives/Past-Papers/Final/Final-Exam-A.pdf" },
+        { label: "Final", url: "/Electrical-Drives/Past-Papers/Final/Final-Questions.pdf" },
+        { label: "Final", url: "/Electrical-Drives/Past-Papers/Final/Final-Solutions.pdf" }
       ]
     } 
   },
@@ -2509,19 +2509,19 @@ mems: {
 
       // 4. Mid Exams (مرتبة تنازلياً)
       mid: [
-        { label: "Protection 2026 Mid", url: "/protection/past_papers/mid_2026.pdf" },
+        { label: "2026", url: "/protection/past_papers/mid_2026.pdf" },
         { label: "2025", url: "/protection/past_papers/mid_2025.pdf" },
         { label: "2025", url: "/protection/past_papers/mid_2025_exam.pdf" },
         { label: "2024", url: "/protection/past_papers/mid_2024.pdf" },
         { label: "2024", url: "/protection/past_papers/mid_exam_2024.pdf" },
         { label: "2016", url: "/protection/past_papers/mid_2016.pdf" },
         { label: "2015", url: "/protection/past_papers/mid_2015.pdf" },
-        { label: "MidExam", url: "/protection/past_papers/mid.pdf" }
+        { label: "Mid", url: "/protection/past_papers/mid.pdf" }
       ], 
       
       // 5. Final Exams
       final: [
-        { label: "Final Screens", url: "/protection/past_papers/final_screens.pdf" }
+        { label: "Screen", url: "/protection/past_papers/final_screens.pdf" }
       ]
     } 
   },
@@ -2548,14 +2548,14 @@ eng_economy: {
       ], 
       mid: [
         { label: "2026", url: "/Engineering Economy/past-papers/mid/mid-2026.pdf" },
-        { label: "2025 Summer", url: "/Engineering Economy/past-papers/mid/mid-2025-summer.pdf" },
-        { label: "Screens", url: "/Engineering Economy/past-papers/mid/mid-question-bank-screens.pdf" },
-        { label: "Paper Scan", url: "/Engineering Economy/past-papers/mid/mid-paper-scan.pdf" }
+        { label: "2025", url: "/Engineering Economy/past-papers/mid/mid-2025-summer.pdf" },
+        { label: "Screen", url: "/Engineering Economy/past-papers/mid/mid-question-bank-screens.pdf" },
+        { label: "Mid", url: "/Engineering Economy/past-papers/mid/mid-paper-scan.pdf" }
       ], 
       final: [
         { label: "2025", url: "/Engineering Economy/past-papers/final/final-2025-two-versions.pdf" },
-        { label: "Past Questions", url: "/Engineering Economy/past-papers/final/final-past-questions.pdf" },
-        { label: "Screens", url: "/Engineering Economy/past-papers/final/final-question-bank-screens.pdf" }
+        { label: "Screen", url: "/Engineering Economy/past-papers/final/final-question-bank-screens.pdf" },
+        { label: "Final", url: "/Engineering Economy/past-papers/final/final-past-questions.pdf" }
       ]
     } 
   },
@@ -2587,13 +2587,13 @@ eng_economy: {
       testBanks: [],
       
       mid: [
-        { label: "Part 1", url: "/Military Sciences/past-papers/mid/mid-part-1.pdf" },
-        { label: "Part 2", url: "/Military Sciences/past-papers/mid/mid-part-2.pdf" }
+        { label: "Mid", url: "/Military Sciences/past-papers/mid/mid-part-1.pdf" },
+        { label: "Mid", url: "/Military Sciences/past-papers/mid/mid-part-2.pdf" }
       ], 
       
       final: [
-        { label: "Past Years Questions", url: "/Military Sciences/past-papers/final/final-past-years-questions.pdf" },
-        { label: "2014", url: "/Military Sciences/past-papers/final/final-2014-scanned.pdf" }
+        { label: "2014", url: "/Military Sciences/past-papers/final/final-2014-scanned.pdf" },
+        { label: "Final", url: "/Military Sciences/past-papers/final/final-past-years-questions.pdf" }
       ]
     } 
   }
