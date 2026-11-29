@@ -445,7 +445,10 @@ workshop: {
         { label: "Differential Equations Book Summary", url: "/differential-equations/summarize/differential-equations-book-summary.pdf" },
         { label: "Differential Equations Summary", url: "/differential-equations/summarize/differential-equations-summary.pdf" },
       ],
-      videos: [],
+      videos: [
+      { label: "Abdallah anati", url: "https://youtube.com/playlist?list=PLjFOLuN4m9NYzFigTZ28QL4FNiGzi7u8j&si=2RzYqrReneZcXyzB" },
+      { label: "Waseem Odeh", url: "https://youtube.com/playlist?list=PLwGy02azD1Dw7PNd6jzdYCu_SwawLTQB3&si=8Wgpco1_blf7X4HV" }
+      ],
       quizzes: [],
       testBanks: [],
       mid: [
@@ -617,7 +620,10 @@ probability: {
           ]
         }
       ],
-      videos: [],
+      videos: [
+      { label: "Dr. Ahmed Awad", url: "https://youtube.com/playlist?list=PLxRkgs4bYI6_g5uELRBTxCvF0VVRxVxRZ&si=JH2fln_3Qh3F9OGa" },
+      { label: "Ibrahem Okkeh", url: "https://youtube.com/playlist?list=PLVgrGgkWLpZZBAvvS0I-6JUtCZM_3b-Db&si=pgftWJR2hGKNBeRU" }
+      ],
       quizzes: [],
       testBanks: [],
       mid: [
