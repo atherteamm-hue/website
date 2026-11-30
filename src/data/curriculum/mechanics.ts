@@ -185,9 +185,12 @@ industrial_processes: {
       mid: [
         { label: "2024", url: "/process control/past-papers/mid/mid-2024-scan.jpg" },
         { label: "2021", url: "/process control/past-papers/mid/mid-2021.pdf" },
-        { label: "2016", url: "/process control/past-papers/mid/mid-2016.pdf" }
+        { label: "2016", url: "/process control/past-papers/mid/mid-2016.pdf" },
+        { label: "Mid", url: "/process control/past-papers/mid/process-control-mid-new.pdf" },
+        { label: "Mid", url: "/process control/past-papers/mid/process-control-mid-exam-new.pdf" }
       ], 
       final: [
+        { label: "Final", url: "/process control/past-papers/final/process-control-final-new.pdf" },
         { label: "Final", url: "/process control/past-papers/final/final-50-questions.pdf" }
       ]
     } 
