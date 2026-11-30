@@ -5,6 +5,7 @@ physics_1: {
     coords: { x: 73.09, y: 3.8, w: 5.83, h: 5.21 }, 
     content: {
       titleEn: "Physics 1", titleAr: "فيزياء 1", credits: 3,
+      group: 'engineering-requirements',
       books: [
         { label: "Physics for Scientists and Engineers 9ed", 
          url: "https://ia601005.us.archive.org/34/items/SerwayJewettPhysicsForScientistsAndEngineersWithModernPhysics9ed/Serway%20&%20Jewett%20-%20Physics%20for%20Scientists%20and%20Engineers%20with%20Modern%20Physics%209ed.pdf",
@@ -60,6 +61,7 @@ physics_2: {
     coords: { x: 73.39, y: 14.62, w: 5.53, h: 5.4 }, 
     content: {
       titleEn: "Physics 2", titleAr: "فيزياء 2", credits: 3,
+      group: 'engineering-requirements',
       books: [
         { 
           label: "Physics for Scientists and Engineers 9ed",
@@ -134,6 +136,7 @@ physics_lab: {
     coords: { x: 62.55, y: 14.01, w: 6.73, h: 6.21 }, 
     content: {
       titleEn: "Physics Lab", titleAr: "مختبر فيزياء عامة", credits: 1,
+      group: 'engineering-requirements',
       books: [
         { 
           label: "Solved Lab Manual All Experiments", 
@@ -193,6 +196,7 @@ gen_chemistry: {
       titleEn: "General Chemistry", 
       titleAr: "الكيمياء العامة", 
       credits: 3,
+      group: 'engineering-requirements',
       
       // 1. Books
       books: [
@@ -252,6 +256,7 @@ chem_lab: {
     coords: { x: 91.27, y: 15.02, w: 6.72, h: 4.8 }, 
     content: {
       titleEn: "Chemistry Lab", titleAr: "مختبر الكيمياء العامة", credits: 1,
+      group: 'engineering-requirements',
       books: [
         { 
           label: "Chemistry Lab Manual", 
@@ -299,6 +304,7 @@ cpp: {
     coords: { x: 28.64, y: 25.28, w: 5.25, h: 5.23 }, 
     content: {
       titleEn: "C++", titleAr: "البرمجة للمهندسين (C++)", credits: 3,
+      group: 'engineering-requirements',
       books: [
         { 
           label: "C++ Course Book", 

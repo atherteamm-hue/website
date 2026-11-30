@@ -7,6 +7,7 @@ calculus_1: {
       titleEn: "Calculus 1", 
       titleAr: "تفاضل وتكامل 1", 
       credits: 3,
+      group: 'engineering-requirements',
       books: [
         { 
           label: "Calculus 10th Edition", 
@@ -48,6 +49,7 @@ calculus_2: {
       titleEn: "Calculus 2", 
       titleAr: "تفاضل وتكامل 2", 
       credits: 3,
+      group: 'engineering-requirements',
       
       books: [
         { 
@@ -102,6 +104,7 @@ diff_eq: {
     coords: { x: 26.91, y: 15.82, w: 5.22, h: 5.6 }, 
     content: {
       titleEn: "Differential Equations", titleAr: "معادلات تفاضلية", credits: 3,
+      group: 'engineering-requirements',
       books: [
         { label: "Differential Equations Textbook", url: "/differential-equations/books/differential-equations-textbook.pdf", coverUrl: "/BooksCover/differential-equations-textbook.webp" },
         { label: "Elementary Differential Equations & Boundary Value Problems (Solutions)", url: "/differential-equations/books/elementary-differential-equations-boundary-value-problems-solutions.pdf", coverUrl: "/BooksCover/differential-equations-textbook.webp", isSolution: true },
@@ -159,6 +162,7 @@ numerical: {
       titleEn: "Numerical Methods", 
       titleAr: "تقنيات عددية", 
       credits: 3,
+      group: 'engineering-requirements',
       
       books: [
         { 
@@ -220,6 +224,7 @@ probability: {
     coords: { x: 41.57, y: 15.22, w: 5.62, h: 5.4 },
     content: {
       titleEn: "Probability", titleAr: "احصاء واحتمالات للهندسة", credits: 3,
+      group: 'engineering-requirements',
       books: [
         {
           label: "Probability and Statistics Book",
@@ -267,6 +272,7 @@ statics: {
     coords: { x: 55.32, y: 3.6, w: 5.12, h: 5.81 }, 
     content: {
       titleEn: "Statics", titleAr: "ستاتيكا", credits: 3,
+      group: 'engineering-requirements',
       books: [
         { label: "Engineering Mechanics: Statics", url: "/statics/books/engineering-mechanics-statics.pdf", coverUrl: "/BooksCover/engineering-mechanics-statics.webp" },
         { label: "Engineering Mechanics: Statics (Solutions)", url: "/statics/books/engineering-mechanics-statics-solutions.pdf", coverUrl: "/BooksCover/engineering-mechanics-statics.webp", isSolution: true },

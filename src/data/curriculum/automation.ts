@@ -7,6 +7,7 @@ assembly: {
       titleEn: "Assembly", 
       titleAr: "أنظمة المعالجات الدقيقة", 
       credits: 3,
+      group: 'common-electrical',
       
       // 1. Books
       books: [
@@ -86,6 +87,7 @@ assembly_lab: {
     coords: { x: 16.2, y: 36.43, w: 6.85, h: 6.37 }, 
     content: {
       titleEn: "Assembly Lab", titleAr: "مختبر أنظمة المعالجات الدقيقة", credits: 1,
+      group: 'common-electrical',
       books: [],
       summaries: [
         { label: "Summary Assembly Lab", url: "/aseembly_lab/summarize/Summary_Assembly-Lab.pdf" },
@@ -150,6 +152,7 @@ sensors: {
     coords: { x: 26.36, y: 50.76, w: 5.24, h: 5.46 }, 
     content: {
       titleEn: "Sensors and Actuators", titleAr: "المجسات والمشغلات", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -157,6 +160,7 @@ sensors_lab: {
     coords: { x: 16.66, y: 48.94, w: 6.84, h: 9.1 }, 
     content: {
       titleEn: "Sensors Lab", titleAr: "مختبر المجسات والمشغلات", credits: 1,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -164,6 +168,7 @@ industrial_processes: {
     coords: { x: 44.95, y: 43.94, w: 6.62, h: 5.46 }, 
     content: {
       titleEn: " Processes control", titleAr: " التجهيزات الصناعية والتحكم بالعمليات", credits: 3,
+      group: 'mechatronics',
       books: [
         { 
           label: "Process Control Textbook", 
@@ -199,6 +204,7 @@ industrial_processes_Lab: {
     coords: { x: 33.41, y: 37.33, w: 8.05, h: 6.55 }, 
     content: {
       titleEn: "Industrial Processes Lab", titleAr: "مختبر التجهيزات الصناعية والتحكم", credits: 1,
+      group: 'mechatronics',
       books: [
         { 
           label: "Process Control Lab Manual", 
@@ -225,6 +231,7 @@ eng_materials: {
     coords: { x: 45.07, y: 54.76, w: 6.27, h: 6.82 }, 
     content: {
       titleEn: "Applied Engineering Materials", titleAr: "المواد الهندسية التطبيقية", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -232,6 +239,7 @@ hydraulic_drive: {
     coords: { x: 41.53, y: 66.92, w: 6.5, h: 5.46 }, 
     content: {
       titleEn: "Hydraulic Drive", titleAr: "قيادة هيدروليكية", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -239,6 +247,7 @@ hydraulic_lab: {
     coords: { x: 52.14, y: 66.23, w: 8.45, h: 6.37 }, 
     content: {
       titleEn: "Hydraulic Lab", titleAr: "مختبر هيدروليك", credits: 1,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -246,6 +255,7 @@ robotics_dynamics: {
     coords: { x: 31.03, y: 73.06, w: 6.28, h: 7.05 }, 
     content: {
       titleEn: "Robotics Dynamics", titleAr: "ديناميكا الروبوتات", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -253,6 +263,7 @@ robotics_lab: {
     coords: { x: 18.6, y: 61.68, w: 7.98, h: 8.65 }, 
     content: {
       titleEn: "Robotics Lab", titleAr: "مختبر روبوتات", credits: 1,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -260,6 +271,7 @@ mechatronics_design: {
     coords: { x: 53.28, y: 80.57, w: 5.48, h: 5.46 }, 
     content: {
       titleEn: "Mechatronics Design", titleAr: "تصميم أنظمة ميكاترونكس", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -267,6 +279,7 @@ electric_drive: {
     coords: { x: 63.32, y: 89.34, w: 5.25, h: 5 }, 
     content: {
       titleEn: "Electric Drive", titleAr: "قيادة كهربائية", credits: 3,
+      group: 'mechatronics',
       books: [
         { 
           label: "Hybrid Vehicles Freebook", 
@@ -344,6 +357,7 @@ electric_drive_lab: {
     coords: { x: 52.6, y: 88.66, w: 6.73, h: 6.14 }, 
     content: {
       titleEn: "Electric Drive Lab", titleAr: "مختبر قيادة كهربائية", credits: 1,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -351,6 +365,7 @@ renewable_energy: {
     coords: { x: 24.42, y: 83.88, w: 6.96, h: 7.05 }, 
     content: {
       titleEn: "Renewable Energy", titleAr: "طاقة متجددة", credits: 3,
+      group: 'mechatronics',
       books: [
         { 
           label: "Advances in Renewable Energies", 
@@ -373,6 +388,7 @@ mems: {
     coords: { x: 35.6, y: 88.07, w: 5.25, h: 5.46 }, 
     content: {
       titleEn: "MEMS", titleAr: "أنظمة كهروميكانيكية صغرية", credits: 3,
+      group: 'mechatronics',
       books: [
         { 
           label: "Foundations of MEMS", 
@@ -400,6 +416,7 @@ cnc: {
     coords: { x: 43.81, y: 88.3, w: 5.48, h: 5.46 }, 
     content: {
       titleEn: "CNC", titleAr: "تحكم رقمي باستخدام الحاسوب", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -407,6 +424,7 @@ robotics_eng: {
     coords: { x: 19.51, y: 72.83, w: 6.5, h: 5.46 }, 
     content: {
       titleEn: "Robotics Engineering", titleAr: "هندسة روبوتات", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -414,6 +432,7 @@ scada: {
     coords: { x: 90.71, y: 66.69, w: 6.5, h: 5.69 }, 
     content: {
       titleEn: "SCADA", titleAr: "التحكم الاشرافي والتقاط البيانات ", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -421,6 +440,7 @@ cam_cad: {
     coords: { x: 34, y: 52.36, w: 6.28, h: 6.59 }, 
     content: {
       titleEn: "CAM/CAD", titleAr: "تصميم عناصر الالة والتصميم بالحاسوب", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -428,6 +448,7 @@ special_topics: {
     coords: { x: 30.92, y: 62.82, w: 6.16, h: 6.83 }, 
     content: {
       titleEn: "Special Topics", titleAr: "موضوعات خاصة في هندسة الميكاترونكس ", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -435,8 +456,8 @@ protection_devices: {
     coords: { x: 67.2, y: 73.97, w: 6.62, h: 5.46 }, 
     content: {
       titleEn: "Protection Devices", 
-      titleAr: "اجهزة الحماية", credits: 3, 
-      
+      titleAr: "اجهزة الحماية", credits: 3,
+      group: 'mechatronics',
       // 1. Books
       books: [
         { 
@@ -575,6 +596,7 @@ eng_economy: {
     coords: { x: 82.95, y: 3.44, w: 4.9, h: 7.05 }, 
     content: {
       titleEn: "Engineering Economy", titleAr: "اقتصاد هندسي", credits: 3,
+      group: 'engineering-requirements',
       books: [
         { 
           label: "Engineering Economy Textbook", 
@@ -610,6 +632,7 @@ military: {
       titleEn: "Military Sciences", 
       titleAr: "علوم عسكرية", 
       credits: 3,
+      group: 'engineering-requirements',
       
       books: [
         { 

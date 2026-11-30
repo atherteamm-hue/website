@@ -7,6 +7,7 @@ english_1: {
       titleEn: "English 1", 
       titleAr: "لغة إنجليزية 1", 
       credits: 3,
+      group: 'engineering-requirements',
       books: [
         { label: "English 101 Textbook", url: "/english101/books/textbook-english-101.pdf", coverUrl: "/BooksCover/textbook-english-101.webp" },
         { label: "Textbook Solutions", url: "/english101/books/textbook-solutions.pdf", coverUrl: "/BooksCover/textbook-english-101.webp", isSolution: true }
@@ -37,6 +38,7 @@ english_2: {
       titleEn: "English 2", 
       titleAr: "لغة إنجليزية 2", 
       credits: 3,
+      group: 'engineering-requirements',
       books: [
         { label: "English 102 Textbook", url: "/english102/books/textbook-english-102.pdf", coverUrl: "/BooksCover/textbook-english-102.webp" },
         { label: "Textbook Solutions", url: "/english102/books/textbook-solutions.pdf", coverUrl: "/BooksCover/textbook-english-102.webp", isSolution: true }
@@ -66,6 +68,7 @@ tech_writing: {
       titleEn: "Technical Writing", 
       titleAr: "الكتابة التقنية والاخلاقيات المهنية", 
       credits: 3,
+      group: 'engineering-requirements',
       
      books: [
         { 
@@ -133,6 +136,7 @@ nat_edu: {
     coords: { x: 10.14, y: 5.01, w: 5.62, h: 5.4 }, 
     content: {
       titleEn: "National Education", titleAr: "تربية وطنية", credits: 3,
+      group: 'engineering-requirements',
       books: [
         { 
           label: "كتاب التربية الوطنية", 
@@ -158,6 +162,7 @@ app_arabic: {
       titleEn: "Applied Arabic", 
       titleAr: "لغة عربية تطبيقية", 
       credits: 3,
+      group: 'engineering-requirements',
       
       books: [
         { 
@@ -203,6 +208,7 @@ innovation: {
     coords: { x: 11.55, y: 25.03, w: 3.41, h: 8.4 }, 
     content: {
       titleEn: "Innovation", titleAr: "الريادة والابتكار", credits: 2,
+      group: 'engineering-requirements',
       books: [
         { 
           label: "Innovation Textbook", 
@@ -233,6 +239,7 @@ comp_skills: {
     coords: { x: 17.77, y: 17.82, w: 6.73, h: 6 }, 
     content: {
       titleEn: "Computer Skills", titleAr: "مهارات حاسوب", credits: 1,
+      group: 'engineering-requirements',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -240,6 +247,7 @@ eng_drawing: {
     coords: { x: 19.88, y: 3, w: 2.71, h: 8.61 }, 
     content: {
       titleEn: "Engineering Drawing", titleAr: "رسم هندسي", credits: 2,
+      group: 'engineering-requirements',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -247,6 +255,7 @@ workshop: {
     coords: { x: 26.61, y: 3, w: 6.62, h: 6.41 }, 
     content: {
       titleEn: "Engineering Workshop", titleAr: "مشاغل هندسية", credits: 1,
+      group: 'engineering-requirements',
       books: [
         { 
           label: "Workshop Carpentry and Decor", 

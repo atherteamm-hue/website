@@ -5,8 +5,8 @@ circuits_1: {
     coords: { x: 63.21, y: 26.65, w: 5.48, h: 5.68 }, 
     content: {
       titleEn: "Circuits 1", 
-      titleAr: " دوائر كهربائية 1", credits: 3, 
-      
+      titleAr: " دوائر كهربائية 1", credits: 3,
+      group: 'common-electrical',
       books: [
         { 
           label: "Analysis of Electrical Electronic Circuits", 
@@ -116,8 +116,8 @@ circuits_2: {
     coords: { x: 78.61, y: 21.87, w: 5.25, h: 5.91 }, 
     content: {
       titleEn: "Circuits 2", 
-      titleAr: "دوائر كهربائية 2", credits: 3, 
-      
+      titleAr: "دوائر كهربائية 2", credits: 3,
+      group: 'common-electrical',
       books: [
         { 
           label: "Analysis of Electrical Electronic Circuits", 
@@ -207,8 +207,8 @@ circuits_lab: {
     coords: { x: 77.81, y: 31.65, w: 6.85, h: 5.92 }, 
     content: {
       titleEn: "Circuits Lab", 
-      titleAr: " مختبر دوائر كهربائية", credits: 1, 
-      
+      titleAr: " مختبر دوائر كهربائية", credits: 1,
+      group: 'common-electrical',
       books: [], // فارغ، سيختفي القسم
       
       summaries: [
@@ -228,8 +228,8 @@ signals: {
     coords: { x: 63.21, y: 38.93, w: 5.48, h: 5.46 }, 
     content: {
       titleEn: "Signals & Systems", 
-      titleAr: "انظمة واشارات", credits: 3, 
-      
+      titleAr: "انظمة واشارات", credits: 3,
+      group: 'common-electrical',
       // 1. Books
       books: [
         { 
@@ -288,8 +288,8 @@ communication: {
     coords: { x: 47.81, y: 36.2, w: 5.36, h: 5.46 }, 
     content: {
       titleEn: "Communication", 
-      titleAr: "اتصالات وتراسل بيانات", credits: 3, 
-      
+      titleAr: "اتصالات وتراسل بيانات", credits: 3,
+      group: 'common-electrical',
       books: [
         { 
           label: "Data Communication and Networking", 
@@ -394,6 +394,7 @@ control: {
     coords: { x: 63.32, y: 48.49, w: 5.25, h: 5.23 }, 
     content: {
       titleEn: "Control", titleAr: "أنظمة تحكم", credits: 3,
+      group: 'common-electrical',
       books: [
         { 
           label: "Modern Control Engineering (Ogata)", 
@@ -439,6 +440,7 @@ control_lab: {
     coords: { x: 71.77, y: 48.03, w: 6.61, h: 6.37 }, 
     content: {
       titleEn: "Control Lab", titleAr: "مختبر أنظمة التحكم", credits: 1,
+      group: 'common-electrical',
       books: [
         { 
           label: "Control System Lab Manual", 
@@ -473,6 +475,7 @@ advance_control: {
     coords: { x: 55.91, y: 57.13, w: 5.59, h: 5.24 }, 
     content: {
       titleEn: "Advanced Control", titleAr: "تحكم متقدم", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },

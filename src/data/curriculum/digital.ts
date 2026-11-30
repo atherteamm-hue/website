@@ -5,6 +5,7 @@ digital_logic: {
     coords: { x: 37.88, y: 25.28, w: 5.25, h: 5.46 }, 
     content: {
       titleEn: "Digital Logic", titleAr: "تصميم المنطق رقمي", credits: 3,
+      group: 'common-electrical',
       books: [
         { 
           label: "Digital Design 5th Edition", 
@@ -56,6 +57,7 @@ linear_algebra: {
       titleEn: "Linear Algebra", 
       titleAr: "جبر خطي", 
       credits: 3,
+      group: 'engineering-requirements',
       
       books: [
         { 
@@ -112,6 +114,7 @@ machine_components: {
     coords: { x: 54.99, y: 14.59, w: 5.48, h: 5.23 }, 
     content: {
       titleEn: "Machine Components", titleAr: "مكونات الالة ", credits: 3,
+      group: 'mechatronics',
       books: [
         { 
           label: "Machines and Mechanisms 4th Edition", 
@@ -142,6 +145,7 @@ dynamic_vibration: {
     coords: { x: 55.11, y: 25.74, w: 5.36, h: 5.68 }, 
     content: {
       titleEn: "Dynamics and Vibration", titleAr: "ديناميكا واهتزازات", credits: 3,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },

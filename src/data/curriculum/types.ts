@@ -1,3 +1,5 @@
+export type CourseGroup = 'engineering-requirements' | 'common-electrical' | 'mechatronics';
+
 export interface CourseContent {
   titleEn: string;
   titleAr: string;
@@ -18,6 +20,7 @@ export interface CourseContent {
   mid: { label: string; url: string }[];
   final: { label: string; url: string }[];
   credits: number;
+  group: CourseGroup;
 }
 
 export interface Course {

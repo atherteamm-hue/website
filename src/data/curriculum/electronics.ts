@@ -5,6 +5,7 @@ electronics_1: {
     coords: { x: 80.44, y: 45.53, w: 5.7, h: 5.46 }, 
     content: {
       titleEn: "Electronics 1", titleAr: "إلكترونيات 1", credits: 3,
+      group: 'common-electrical',
       books: [
         { 
           label: "Electronic Devices and Circuit Theory 11th Ed", 
@@ -58,6 +59,7 @@ electronics_1_lab: {
     coords: { x: 90.82, y: 44.62, w: 6.73, h: 6.6 }, 
     content: {
       titleEn: "Electronics 1 Lab", titleAr: "مختبر إلكترونيات", credits: 1,
+      group: 'common-electrical',
       books: [
         { 
           label: "Electronics Lab Manual (2021)", 
@@ -88,6 +90,7 @@ power_electronics: {
     coords: { x: 80.44, y: 57.36, w: 5.7, h: 5.23 }, 
     content: {
       titleEn: "Power Electronics", titleAr: "إلكترونيات القدرة", credits: 3,
+      group: 'mechatronics',
       books: [
         { 
           label: "Power Electronics Converters Applications and Design", 
@@ -165,6 +168,7 @@ power_electronics_lab: {
     coords: { x: 91.16, y: 56.91, w: 6.85, h: 6.37 }, 
     content: {
       titleEn: "Power Electronics Lab", titleAr: "مختبر إلكترونيات القدرة", credits: 1,
+      group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
@@ -172,6 +176,7 @@ electrical_machines: {
     coords: { x: 91.51, y: 25.96, w: 5.24, h: 5.24 }, 
     content: {
       titleEn: "Electrical Machines 1", titleAr: "آلات كهربائية 1", credits: 3,
+      group: 'common-electrical',
       books: [
         { 
           label: "Electric Machinery Fundamentals 4th Edition", 
@@ -225,6 +230,7 @@ machines_lab: {
     coords: { x: 90.71, y: 35.75, w: 6.73, h: 6.37 }, 
     content: {
       titleEn: "Electrical Machines Lab", titleAr: "مختبر آلات كهربائية", credits: 1,
+      group: 'common-electrical',
       books: [],
       summaries: [],
       videos: [
@@ -238,6 +244,7 @@ plc: {
     coords: { x: 73.71, y: 65.78, w: 6.84, h: 5.46 }, 
     content: {
       titleEn: "PLC", titleAr: "متحكمات منطقية مبرمجة", credits: 3,
+      group: 'mechatronics',
       books: [
         { 
           label: "Ourdev PLC Book", 
@@ -284,6 +291,7 @@ plc_lab: {
     coords: { x: 74.51, y: 81.7, w: 5.24, h: 6.6 }, 
     content: {
       titleEn: "PLC Lab", titleAr: "مختبر PLC", credits: 1,
+      group: 'mechatronics',
       books: [
         { 
           label: "PLC Lab Manual", 
