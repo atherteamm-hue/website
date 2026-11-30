@@ -11,7 +11,7 @@ import { PdfRotate } from '../components/PdfRotate.tsx';
 import { PdfPageNumbers } from '../components/PdfPageNumbers.tsx';
 import { MaeSimulations } from '../components/MaeSimulations.tsx';
 import { PdfViewerProvider } from '../components/pdfViewerContext.tsx';
-import { FlowchartViewer } from '../components/FlowchartViewer.tsx';
+import { assetUrl } from '../utils/assetUrl.ts';
 
 // ═══════════════ GPA CONSTANTS ═══════════════
 const GRADE_LABELS = ["A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F"];
@@ -154,15 +154,6 @@ export function AcademicLibraryPage() {
     return { gpa: res.toFixed(2), hours: totalH, rate, invalid: false };
   }, [courses, currentH, currentG]);
 
-  const gpaPercent = gpaResult.invalid ? 0 : Math.min(100, (parseFloat(gpaResult.gpa) / 4) * 100);
-  const ratingClass = gpaResult.invalid
-    ? 'border-neutral-200 bg-neutral-50 text-neutral-500'
-    : gpaResult.rate === 'Fail'
-      ? 'border-red-600 text-red-600'
-      : gpaResult.rate === 'Excellent' || gpaResult.rate === 'Good'
-        ? 'border-black bg-black text-white'
-        : 'border-black text-black';
-
   useEffect(() => {
     if (!isGpaModalOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -233,11 +224,46 @@ export function AcademicLibraryPage() {
         </div>
 
         {/* Flowchart Section */}
-        <FlowchartViewer
-          lang={lang}
-          completedCourses={completedCourses}
-          onSelectCourse={setSelectedCourse}
-        />
+        <div className="relative w-full border border-black/10 shadow-2xl rounded-[40px] overflow-hidden bg-white mb-24">
+          <img
+            src={assetUrl(lang === 'EN' ? 'flowchart-en.svg' : 'flowchart-ar.svg')}
+            width={4000}
+            height={2002}
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-auto block pointer-events-none select-none"
+            alt="Curriculum Flowchart"
+          />
+          <div className="absolute inset-0">
+            {Object.entries(curriculumData).map(([key, course]) => {
+              const isCompleted = completedCourses.includes(key);
+              return (
+                <button
+                  key={key}
+                  onClick={(e) => { e.stopPropagation(); setSelectedCourse(key); }}
+                  className={`absolute rounded-lg transition-all cursor-pointer flex items-center justify-center outline-none ${
+                    isCompleted ? 'z-10' : 'z-0'
+                  }`}
+                  style={{
+                    left: `${course.coords.x}%`,
+                    top: `${course.coords.y}%`,
+                    width: `${course.coords.w}%`,
+                    height: `${course.coords.h}%`,
+                  }}
+                  title={lang === 'EN' ? course.content.titleEn : course.content.titleAr}
+                >
+                  {isCompleted && (
+                    <div className="absolute -top-2 -right-2 bg-green-500 text-white rounded-full p-1 shadow-md animate-in zoom-in">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* ═══════════════ DEDICATED GPA CALCULATOR BANNER (Clean Light Theme) ═══════════════ */}
         <button
@@ -413,23 +439,9 @@ export function AcademicLibraryPage() {
                     {course.enabled && course.isRepeated && (
                       <div className="mt-3 pt-3 border-t border-dashed border-neutral-200">
                          <div className="flex flex-wrap gap-4 items-end">
-                            <div className="inline-flex overflow-hidden rounded-md border border-neutral-200" role="group" aria-label={`Weight system for course ${idx + 1}`}>
-                               <button
-                                 type="button"
-                                 aria-pressed={!course.isOldWeight}
-                                 onClick={() => updateCourse(idx, { isOldWeight: false })}
-                                 className={`px-3 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black ${course.isOldWeight ? 'bg-white text-neutral-500 hover:text-black' : 'bg-black text-white'}`}
-                               >
-                                 New weight
-                               </button>
-                               <button
-                                 type="button"
-                                 aria-pressed={course.isOldWeight}
-                                 onClick={() => updateCourse(idx, { isOldWeight: true })}
-                                 className={`px-3 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black ${course.isOldWeight ? 'bg-black text-white' : 'bg-white text-neutral-500 hover:text-black'}`}
-                               >
-                                 Old weight
-                               </button>
+                            <div className="flex gap-4">
+                               <label className="flex items-center gap-1.5 text-[11px] font-medium cursor-pointer"><input type="radio" checked={!course.isOldWeight} onChange={() => updateCourse(idx, { isOldWeight: false })} className="accent-black w-3.5 h-3.5" /> New Weight</label>
+                               <label className="flex items-center gap-1.5 text-[11px] font-medium cursor-pointer"><input type="radio" checked={course.isOldWeight} onChange={() => updateCourse(idx, { isOldWeight: true })} className="accent-black w-3.5 h-3.5" /> Old Weight</label>
                             </div>
                             <div className="flex flex-col gap-1">
                               <select
@@ -458,24 +470,21 @@ export function AcademicLibraryPage() {
                 ))}
               </div>
 
-              <div className="sticky bottom-0 bg-white pt-5 pb-2 border-t border-neutral-100 flex flex-col sm:flex-row justify-between items-center gap-4" aria-live="polite">
+              <div className="sticky bottom-0 bg-white pt-5 pb-2 border-t border-neutral-100 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div className="flex gap-8 text-center sm:text-left w-full sm:w-auto">
                   <div>
                     <div className="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Expected GPA</div>
                     <div className="text-4xl font-black font-mono tracking-tighter text-black">{gpaResult.gpa}</div>
-                    <div className="mt-2 h-[3px] w-32 bg-neutral-200 overflow-hidden rounded-full" aria-hidden="true">
-                      <div className="h-full bg-black transition-[width] duration-300" style={{ width: `${gpaPercent}%` }} />
-                    </div>
                   </div>
                   <div>
                     <div className="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Rating</div>
-                    <span className={`mt-1.5 inline-flex rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-widest ${ratingClass}`}>
+                    <div className={`text-base font-bold mt-1.5 ${gpaResult.invalid ? 'text-neutral-500' : gpaResult.rate === 'Fail' ? 'text-red-600' : 'text-emerald-600'}`}>
                       {gpaResult.rate}
-                    </span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="text-[9px] border border-neutral-200 p-3 rounded-xl bg-neutral-50 font-mono w-full sm:w-auto">
+                <div className="text-[9px] border border-neutral-200 p-3 rounded-xl bg-neutral-50 font-mono w-full sm:w-auto shadow-inner">
                   <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-neutral-600">
                     <span>Excellent: ≥ 3.65</span>
                     <span>Good: ≥ 3.00</span>
