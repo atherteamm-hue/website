@@ -1,5 +1,6 @@
 // src/pages/AcademicLibraryPage.tsx
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { FileArchive, FileEdit, GraduationCap, ArrowRight } from 'lucide-react';
 import { curriculumData } from '../data/curriculumData.ts';
 import { CourseModal } from '../components/CourseModal.tsx';
@@ -376,13 +377,13 @@ export function AcademicLibraryPage() {
       )}
 
       {/* ═══════════════ GPA CALCULATOR MODAL ═══════════════ */}
-      {isGpaModalOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm" onClick={() => setIsGpaModalOpen(false)}>
+      {isGpaModalOpen && createPortal(
+        <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto p-4 pt-20 bg-black/40 backdrop-blur-sm" onClick={() => setIsGpaModalOpen(false)}>
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="gpa-dialog-title"
-            className="w-full max-w-2xl bg-white rounded-2xl p-6 shadow-2xl border border-neutral-200 text-black overflow-y-auto max-h-[90vh]"
+            className="w-full max-w-2xl bg-white rounded-2xl p-6 shadow-2xl border border-neutral-200 text-black"
             onClick={e => e.stopPropagation()}
           >
 
@@ -496,7 +497,8 @@ export function AcademicLibraryPage() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
     </PdfViewerProvider>
