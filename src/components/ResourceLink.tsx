@@ -1,46 +1,32 @@
 import React from 'react';
-import { usePdfViewer } from './pdfViewerContext.tsx';
 
 interface ResourceLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
-  /** Human-readable name used as the viewer heading for PDF resources. */
+  /** Kept for call-site compatibility; resources are now plain download links. */
   resourceTitle?: string;
 }
 
-const isPdf = (url: string | undefined): boolean =>
-  Boolean(url && /\.pdf(?:[?#]|$)/i.test(url));
-
 /**
- * A normal link for videos/DOCX files, but PDFs open in the in-app viewer
- * instead of forcing a download. Modified clicks keep native browser behavior
- * (open in new tab, download, etc.).
+ * Library resources are plain links. GitHub release files are served with
+ * `Content-Disposition: attachment`, so clicking a PDF downloads it directly.
+ * Videos and DOCX templates keep their normal open-in-new-tab behavior.
  */
 export const ResourceLink: React.FC<ResourceLinkProps> = ({
-  href,
   resourceTitle,
-  onClick,
+  href,
+  target,
   children,
   ...rest
 }) => {
-  const openPdf = usePdfViewer();
-
-  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    onClick?.(event);
-    if (
-      !event.defaultPrevented &&
-      event.button === 0 &&
-      !event.metaKey &&
-      !event.ctrlKey &&
-      !event.shiftKey &&
-      !event.altKey &&
-      isPdf(href)
-    ) {
-      event.preventDefault();
-      openPdf({ url: href as string, title: resourceTitle || String(children || 'PDF') });
-    }
-  };
+  void resourceTitle;
+  const isPdf = typeof href === 'string' && /\.pdf(?:[?#]|$)/i.test(href);
 
   return (
-    <a href={href} onClick={handleClick} {...rest}>
+    <a
+      href={href}
+      download={isPdf ? '' : undefined}
+      target={isPdf ? undefined : target}
+      {...rest}
+    >
       {children}
     </a>
   );

@@ -11,7 +11,6 @@ import { PdfWatermark } from '../components/PdfWatermark.tsx';
 import { PdfRotate } from '../components/PdfRotate.tsx';
 import { PdfPageNumbers } from '../components/PdfPageNumbers.tsx';
 import { MaeSimulations } from '../components/MaeSimulations.tsx';
-import { PdfViewerProvider } from '../components/pdfViewerContext.tsx';
 import { assetUrl } from '../utils/assetUrl.ts';
 
 // ═══════════════ GPA CONSTANTS ═══════════════
@@ -169,7 +168,6 @@ export function AcademicLibraryPage() {
   };
 
   return (
-    <PdfViewerProvider>
     <div className="relative z-[5] min-h-screen bg-[#fafafa] pt-32 pb-20 px-5 sm:px-10 antialiased">
       <div className="max-w-7xl mx-auto">
         
@@ -501,6 +499,5 @@ export function AcademicLibraryPage() {
         document.body
       )}
     </div>
-    </PdfViewerProvider>
   );
 }
