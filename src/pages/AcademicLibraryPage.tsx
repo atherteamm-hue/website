@@ -268,7 +268,7 @@ export function AcademicLibraryPage() {
         <button
           type="button"
           onClick={() => setIsGpaModalOpen(true)}
-          className="sticky top-24 z-30 w-full text-left bg-white border border-neutral-200 rounded-[40px] p-8 md:p-12 mb-20 flex flex-col md:flex-row items-center justify-between shadow-sm hover:shadow-xl hover:border-black/20 overflow-hidden cursor-pointer group transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+          className="relative w-full text-left bg-white border border-neutral-200 rounded-[40px] p-8 md:p-12 mb-20 flex flex-col md:flex-row items-center justify-between shadow-sm hover:shadow-xl hover:border-black/20 overflow-hidden cursor-pointer group transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
         >
           <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6 w-full text-center md:text-left">
             <div className="p-5 bg-neutral-50 rounded-3xl border border-neutral-200 text-black group-hover:scale-105 group-hover:bg-black group-hover:text-white transition-all duration-500">
