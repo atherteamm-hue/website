@@ -25,7 +25,7 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
   const hasExams = hasMid || hasFinal;
 
   return createPortal(
-    <div className="fixed inset-0 z-[2147483647] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm transition-all" onClick={onClose} dir="rtl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm transition-all" onClick={onClose} dir="rtl">
       
       <div className="w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-neutral-200 animate-in fade-in zoom-in-95" onClick={e => e.stopPropagation()}>
         

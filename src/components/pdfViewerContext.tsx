@@ -1,4 +1,5 @@
 import React, { createContext, lazy, Suspense, useContext, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const PdfViewerModal = lazy(() =>
   import('./PdfViewerModal.tsx').then((m) => ({ default: m.PdfViewerModal }))
@@ -22,14 +23,15 @@ export const PdfViewerProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   return (
     <PdfViewerContext.Provider value={setRequest}>
       {children}
-      {request && (
+      {request && createPortal(
         <Suspense fallback={null}>
           <PdfViewerModal
             url={request.url}
             title={request.title}
             onClose={() => setRequest(null)}
           />
-        </Suspense>
+        </Suspense>,
+        document.body
       )}
     </PdfViewerContext.Provider>
   );
