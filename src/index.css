@@ -58,7 +58,77 @@ body {
   animation: blink 1s step-end infinite;
 }
 
-/* Custom scrollbar reset */
+/* Keyboard shortcut: sits off-screen until focused, then lands in the same
+   top-left corner as the logo without covering the page. */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 0.875rem;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: transform 150ms ease-out;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Route change: a few pixels of movement is enough to signal the swap
+   without turning the site into an animation showcase. */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.page-enter {
+  animation: page-in 240ms ease-out both;
+}
+
+/* One global off-switch covers the typewriter cursor, page fade, 3D book
+   tilt and every hover transition while still letting JS opt out too. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+}
+
+/* Scrollbars stay visible so scrollable lists and dialogs are discoverable,
+   including for keyboard users. Use slim, theme-matched styling instead. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a3a3a3 transparent;
+}
+
 ::-webkit-scrollbar {
-  display: none;
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #a3a3a3;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background-clip: content-box;
 }

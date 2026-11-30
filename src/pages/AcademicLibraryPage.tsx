@@ -10,6 +10,8 @@ import { PdfWatermark } from '../components/PdfWatermark.tsx';
 import { PdfRotate } from '../components/PdfRotate.tsx';
 import { PdfPageNumbers } from '../components/PdfPageNumbers.tsx';
 import { MaeSimulations } from '../components/MaeSimulations.tsx';
+import { PdfViewerProvider } from '../components/pdfViewerContext.tsx';
+import { FlowchartViewer } from '../components/FlowchartViewer.tsx';
 
 // ═══════════════ GPA CONSTANTS ═══════════════
 const GRADE_LABELS = ["A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F"];
@@ -49,7 +51,7 @@ export function AcademicLibraryPage() {
       gradeIndex: 0,
       isRepeated: false,
       isOldWeight: false,
-      oldGradeIndex: 0,
+      oldGradeIndex: -1,
     }))
   );
 
@@ -96,8 +98,27 @@ export function AcademicLibraryPage() {
   }, [completedCourses, electiveCount]);
 
   const gpaResult = useMemo(() => {
-    const curH = parseFloat(currentH) || 0;
-    const curG = parseFloat(currentG) || 0;
+    // Ignore negative hours/GPA and clamp the GPA to the 0–4 scale so a typo
+    // can never produce an impossible result.
+    const parsedH = parseFloat(currentH);
+    const parsedG = parseFloat(currentG);
+    const curH = Number.isFinite(parsedH) ? Math.max(parsedH, 0) : 0;
+    const curG = Number.isFinite(parsedG) ? Math.min(Math.max(parsedG, 0), 4) : 0;
+
+    // A repeated course needs an explicit previous grade; otherwise indexing
+    // the weight arrays with -1 produces NaN and a meaningless result.
+    const missingPreviousGrade = courses.some(
+      (c) => c.enabled && c.isRepeated && c.oldGradeIndex < 0
+    );
+    if (missingPreviousGrade) {
+      return {
+        gpa: '---',
+        hours: curH,
+        rate: 'Select previous grade',
+        invalid: true,
+      };
+    }
+
     let totalPts = curH * curG;
     let totalH = curH;
 
@@ -106,9 +127,13 @@ export function AcademicLibraryPage() {
       const h = c.hours;
       const g = NEW_WEIGHTS[c.gradeIndex];
 
-      if (c.isRepeated && curH > 0) {
-        const oldWeightValue = c.isOldWeight ? OLD_WEIGHTS[c.oldGradeIndex] : NEW_WEIGHTS[c.oldGradeIndex];
-        totalPts = totalPts - (h * oldWeightValue) + (h * g);
+      if (c.isRepeated) {
+        const oldWeightValue = c.isOldWeight
+          ? OLD_WEIGHTS[c.oldGradeIndex]
+          : NEW_WEIGHTS[c.oldGradeIndex];
+        // The old grade is already included in the cumulative hours/points;
+        // replace it with the new grade instead of adding the course twice.
+        totalPts = totalPts - h * oldWeightValue + h * g;
       } else {
         totalPts += h * g;
         totalH += h;
@@ -116,7 +141,7 @@ export function AcademicLibraryPage() {
     });
 
     const res = totalH > 0 ? Math.min(Math.max(totalPts / totalH, 0), 4) : 0;
-    
+
     let rate = '---';
     if (totalH > 0) {
       if (res >= 3.65) rate = 'Excellent';
@@ -126,14 +151,33 @@ export function AcademicLibraryPage() {
       else rate = 'Fail';
     }
 
-    return { gpa: res.toFixed(2), hours: totalH, rate };
+    return { gpa: res.toFixed(2), hours: totalH, rate, invalid: false };
   }, [courses, currentH, currentG]);
+
+  const gpaPercent = gpaResult.invalid ? 0 : Math.min(100, (parseFloat(gpaResult.gpa) / 4) * 100);
+  const ratingClass = gpaResult.invalid
+    ? 'border-neutral-200 bg-neutral-50 text-neutral-500'
+    : gpaResult.rate === 'Fail'
+      ? 'border-red-600 text-red-600'
+      : gpaResult.rate === 'Excellent' || gpaResult.rate === 'Good'
+        ? 'border-black bg-black text-white'
+        : 'border-black text-black';
+
+  useEffect(() => {
+    if (!isGpaModalOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsGpaModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isGpaModalOpen]);
 
   const updateCourse = (id: number, updates: Partial<CourseState>) => {
     setCourses(prev => prev.map(c => c.id === id ? { ...c, ...updates } : c));
   };
 
   return (
+    <PdfViewerProvider>
     <div className="relative z-[5] min-h-screen bg-[#fafafa] pt-32 pb-20 px-5 sm:px-10 antialiased">
       <div className="max-w-7xl mx-auto">
         
@@ -189,51 +233,17 @@ export function AcademicLibraryPage() {
         </div>
 
         {/* Flowchart Section */}
-        <div className="relative w-full border border-black/10 shadow-2xl rounded-[40px] overflow-hidden bg-white mb-24">
-          <img
-            src={lang === 'EN' ? '/flowchart-en.svg' : '/flowchart-ar.svg'}
-            width={4000}
-            height={2002}
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-auto block pointer-events-none select-none"
-            alt="Curriculum Flowchart"
-          />
-          <div className="absolute inset-0">
-            {Object.entries(curriculumData).map(([key, course]) => {
-              const isCompleted = completedCourses.includes(key);
-              return (
-                <button
-                  key={key}
-                  onClick={(e) => { e.stopPropagation(); setSelectedCourse(key); }}
-                  className={`absolute rounded-lg transition-all cursor-pointer flex items-center justify-center outline-none ${
-                    isCompleted ? 'z-10' : 'z-0'
-                  }`}
-                  style={{
-                    left: `${course.coords.x}%`,
-                    top: `${course.coords.y}%`,
-                    width: `${course.coords.w}%`,
-                    height: `${course.coords.h}%`,
-                  }}
-                  title={lang === 'EN' ? course.content.titleEn : course.content.titleAr}
-                >
-                  {isCompleted && (
-                    <div className="absolute -top-2 -right-2 bg-green-500 text-white rounded-full p-1 shadow-md animate-in zoom-in">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                      </svg>
-                    </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <FlowchartViewer
+          lang={lang}
+          completedCourses={completedCourses}
+          onSelectCourse={setSelectedCourse}
+        />
 
         {/* ═══════════════ DEDICATED GPA CALCULATOR BANNER (Clean Light Theme) ═══════════════ */}
-        <div 
+        <button
+          type="button"
           onClick={() => setIsGpaModalOpen(true)}
-          className="relative bg-white border border-neutral-200 rounded-[40px] p-8 md:p-12 mb-20 flex flex-col md:flex-row items-center justify-between shadow-sm hover:shadow-xl hover:border-black/20 overflow-hidden cursor-pointer group transition-all duration-500"
+          className="relative w-full text-left bg-white border border-neutral-200 rounded-[40px] p-8 md:p-12 mb-20 flex flex-col md:flex-row items-center justify-between shadow-sm hover:shadow-xl hover:border-black/20 overflow-hidden cursor-pointer group transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
         >
           <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6 w-full text-center md:text-left">
             <div className="p-5 bg-neutral-50 rounded-3xl border border-neutral-200 text-black group-hover:scale-105 group-hover:bg-black group-hover:text-white transition-all duration-500">
@@ -260,10 +270,10 @@ export function AcademicLibraryPage() {
               <div className="text-5xl font-black font-mono text-black group-hover:text-neutral-600 transition-colors duration-300">4.00</div>
             </div>
             <div className="w-16 h-16 rounded-full bg-black text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-all duration-500">
-              <ArrowRight size={24} strokeWidth={2.5} />
+              <ArrowRight size={24} strokeWidth={2.5} aria-hidden="true" />
             </div>
           </div>
-        </div>
+        </button>
 
         {/* ═══════════════ ACADEMIC TOOLKIT (PDF TOOLS) ═══════════════ */}
         <div className="border-t border-black/10 pt-16">
@@ -342,24 +352,30 @@ export function AcademicLibraryPage() {
       {/* ═══════════════ GPA CALCULATOR MODAL ═══════════════ */}
       {isGpaModalOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm" onClick={() => setIsGpaModalOpen(false)}>
-          <div className="w-full max-w-2xl bg-white rounded-2xl p-6 shadow-2xl border border-neutral-200 text-black overflow-y-auto max-h-[90vh]" onClick={e => e.stopPropagation()}>
-            
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gpa-dialog-title"
+            className="w-full max-w-2xl bg-white rounded-2xl p-6 shadow-2xl border border-neutral-200 text-black overflow-y-auto max-h-[90vh]"
+            onClick={e => e.stopPropagation()}
+          >
+
             <div className="flex items-center justify-between pb-3 border-b border-neutral-100 mb-4">
-              <span className="text-xs uppercase font-mono tracking-widest text-neutral-500">
+              <span id="gpa-dialog-title" className="text-xs uppercase font-mono tracking-widest text-neutral-500">
                 ATHAR // GPA CALCULATOR
               </span>
-              <button onClick={() => setIsGpaModalOpen(false)} className="text-neutral-400 hover:text-black text-xl">✕</button>
+              <button type="button" aria-label="Close GPA calculator" autoFocus onClick={() => setIsGpaModalOpen(false)} className="text-neutral-400 hover:text-black text-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black">✕</button>
             </div>
 
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4 bg-neutral-50 p-4 rounded-xl">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-tighter text-neutral-500 mb-1">Total Earned Hours</label>
-                  <input type="number" value={currentH} onChange={e => setCurrentH(e.target.value)} placeholder="0" className="w-full bg-transparent border-b border-neutral-300 focus:border-black outline-none py-1 font-bold" />
+                  <label htmlFor="gpa-hours" className="block text-[10px] uppercase tracking-tighter text-neutral-500 mb-1">Total Earned Hours</label>
+                  <input id="gpa-hours" type="number" min="0" step="1" value={currentH} onChange={e => setCurrentH(e.target.value)} placeholder="0" className="w-full bg-transparent border-b border-neutral-300 focus:border-black outline-none py-1 font-bold" />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-tighter text-neutral-500 mb-1">Current Cumulative GPA</label>
-                  <input type="number" value={currentG} onChange={e => setCurrentG(e.target.value)} placeholder="0.00" className="w-full bg-transparent border-b border-neutral-300 focus:border-black outline-none py-1 font-bold" />
+                  <label htmlFor="gpa-current" className="block text-[10px] uppercase tracking-tighter text-neutral-500 mb-1">Current Cumulative GPA</label>
+                  <input id="gpa-current" type="number" min="0" max="4" step="0.01" value={currentG} onChange={e => setCurrentG(e.target.value)} placeholder="0.00" className="w-full bg-transparent border-b border-neutral-300 focus:border-black outline-none py-1 font-bold" />
                 </div>
               </div>
 
@@ -397,16 +413,44 @@ export function AcademicLibraryPage() {
                     {course.enabled && course.isRepeated && (
                       <div className="mt-3 pt-3 border-t border-dashed border-neutral-200">
                          <div className="flex flex-wrap gap-4 items-end">
-                            <div className="flex gap-4">
-                               <label className="flex items-center gap-1.5 text-[11px] font-medium cursor-pointer"><input type="radio" checked={!course.isOldWeight} onChange={() => updateCourse(idx, { isOldWeight: false })} className="accent-black w-3.5 h-3.5" /> New Weight</label>
-                               <label className="flex items-center gap-1.5 text-[11px] font-medium cursor-pointer"><input type="radio" checked={course.isOldWeight} onChange={() => updateCourse(idx, { isOldWeight: true })} className="accent-black w-3.5 h-3.5" /> Old Weight</label>
+                            <div className="inline-flex overflow-hidden rounded-md border border-neutral-200" role="group" aria-label={`Weight system for course ${idx + 1}`}>
+                               <button
+                                 type="button"
+                                 aria-pressed={!course.isOldWeight}
+                                 onClick={() => updateCourse(idx, { isOldWeight: false })}
+                                 className={`px-3 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black ${course.isOldWeight ? 'bg-white text-neutral-500 hover:text-black' : 'bg-black text-white'}`}
+                               >
+                                 New weight
+                               </button>
+                               <button
+                                 type="button"
+                                 aria-pressed={course.isOldWeight}
+                                 onClick={() => updateCourse(idx, { isOldWeight: true })}
+                                 className={`px-3 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black ${course.isOldWeight ? 'bg-black text-white' : 'bg-white text-neutral-500 hover:text-black'}`}
+                               >
+                                 Old weight
+                               </button>
                             </div>
-                            <select value={course.oldGradeIndex} onChange={e => updateCourse(idx, { oldGradeIndex: parseInt(e.target.value) })} className="text-[11px] bg-white border border-neutral-200 rounded p-1.5 outline-none font-bold">
-                               <option value="-1">Select Previous Grade...</option>
-                               {GRADE_LABELS.map((g, i) => (
-                                 <option key={g} value={i}>{g} ({course.isOldWeight ? OLD_WEIGHTS[i] : NEW_WEIGHTS[i]})</option>
-                               ))}
-                            </select>
+                            <div className="flex flex-col gap-1">
+                              <select
+                                aria-label={`Previous grade for course ${idx + 1}`}
+                                aria-invalid={course.oldGradeIndex < 0}
+                                aria-describedby={`old-grade-error-${idx}`}
+                                value={course.oldGradeIndex}
+                                onChange={e => updateCourse(idx, { oldGradeIndex: parseInt(e.target.value, 10) })}
+                                className="text-[11px] bg-white border border-neutral-200 rounded p-1.5 outline-none font-bold"
+                              >
+                                <option value="-1" disabled>Select Previous Grade...</option>
+                                {GRADE_LABELS.map((g, i) => (
+                                  <option key={g} value={i}>{g} ({course.isOldWeight ? OLD_WEIGHTS[i] : NEW_WEIGHTS[i]})</option>
+                                ))}
+                              </select>
+                              {course.oldGradeIndex < 0 && (
+                                <span id={`old-grade-error-${idx}`} role="alert" className="text-[10px] text-red-600 font-medium">
+                                  Choose the grade you previously earned.
+                                </span>
+                              )}
+                            </div>
                          </div>
                       </div>
                     )}
@@ -414,21 +458,24 @@ export function AcademicLibraryPage() {
                 ))}
               </div>
 
-              <div className="sticky bottom-0 bg-white pt-5 pb-2 border-t border-neutral-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div className="sticky bottom-0 bg-white pt-5 pb-2 border-t border-neutral-100 flex flex-col sm:flex-row justify-between items-center gap-4" aria-live="polite">
                 <div className="flex gap-8 text-center sm:text-left w-full sm:w-auto">
                   <div>
                     <div className="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Expected GPA</div>
                     <div className="text-4xl font-black font-mono tracking-tighter text-black">{gpaResult.gpa}</div>
+                    <div className="mt-2 h-[3px] w-32 bg-neutral-200 overflow-hidden rounded-full" aria-hidden="true">
+                      <div className="h-full bg-black transition-[width] duration-300" style={{ width: `${gpaPercent}%` }} />
+                    </div>
                   </div>
                   <div>
                     <div className="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Rating</div>
-                    <div className={`text-base font-bold mt-1.5 ${gpaResult.rate === 'Fail' ? 'text-red-600' : 'text-emerald-600'}`}>
+                    <span className={`mt-1.5 inline-flex rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-widest ${ratingClass}`}>
                       {gpaResult.rate}
-                    </div>
+                    </span>
                   </div>
                 </div>
 
-                <div className="text-[9px] border border-neutral-200 p-3 rounded-xl bg-neutral-50 font-mono w-full sm:w-auto shadow-inner">
+                <div className="text-[9px] border border-neutral-200 p-3 rounded-xl bg-neutral-50 font-mono w-full sm:w-auto">
                   <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-neutral-600">
                     <span>Excellent: ≥ 3.65</span>
                     <span>Good: ≥ 3.00</span>
@@ -443,5 +490,6 @@ export function AcademicLibraryPage() {
         </div>
       )}
     </div>
+    </PdfViewerProvider>
   );
 }

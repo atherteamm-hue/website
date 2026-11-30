@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { X, CheckCircle, ChevronDown, ChevronLeft, FileText, ExternalLink, PlayCircle } from 'lucide-react';
 import { CourseContent } from '../data/curriculumData';
 import { Book3D } from './Book3D';
+import { ResourceLink } from './ResourceLink.tsx';
 
 interface CourseModalProps {
   content: CourseContent;
@@ -82,13 +83,13 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
                 <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 mb-6 border-b border-neutral-100 pb-2">Lectures & Videos</h4>
                 <div className="flex flex-col gap-2">
                   {content.videos.map((video, idx) => (
-                    <a key={idx} href={video.url} target="_blank" rel="noopener noreferrer" className="flex justify-between items-center p-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-xl transition-colors group">
+                    <ResourceLink key={idx} resourceTitle={video.label} href={video.url} target="_blank" rel="noopener noreferrer" className="flex justify-between items-center p-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-xl transition-colors group">
                       <div className="flex items-center gap-3">
                         <PlayCircle size={18} className="text-neutral-400 group-hover:text-black transition-colors" />
                         <span className="font-bold text-neutral-700 group-hover:text-black">{video.label}</span>
                       </div>
                       <ExternalLink size={16} className="text-neutral-400 group-hover:text-black" />
-                    </a>
+                    </ResourceLink>
                   ))}
                 </div>
               </div>
@@ -120,10 +121,10 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
                           <div className={`transition-all duration-300 ease-in-out ${openFolders[`summary-${idx}`] ? 'max-h-[50vh] opacity-100 overflow-y-auto custom-scrollbar' : 'max-h-0 opacity-0 overflow-hidden'}`}>
                             <div className="border-t border-neutral-200 bg-white p-2 flex flex-col">
                               {summary.items.map((item, i) => (
-                                <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-3 text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-50 rounded-lg transition-colors">
+                                <ResourceLink key={i} resourceTitle={item.label} href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-3 text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-50 rounded-lg transition-colors">
                                   <ExternalLink size={14} className="text-neutral-300" />
                                   {item.label}
-                                </a>
+                                </ResourceLink>
                               ))}
                             </div>
                           </div>
@@ -132,13 +133,13 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
                     } 
                     else {
                       return (
-                        <a key={idx} href={summary.url} target="_blank" rel="noopener noreferrer" className="flex justify-between items-center p-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-xl transition-colors group">
+                        <ResourceLink key={idx} resourceTitle={summary.label} href={'url' in summary ? summary.url : undefined} target="_blank" rel="noopener noreferrer" className="flex justify-between items-center p-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-xl transition-colors group">
                           <div className="flex items-center gap-3">
                             <FileText size={18} className="text-neutral-400 group-hover:text-black transition-colors" />
                             <span className="font-bold text-neutral-700 group-hover:text-black">{summary.label}</span>
                           </div>
                           <ExternalLink size={16} className="text-neutral-400 group-hover:text-black" />
-                        </a>
+                        </ResourceLink>
                       );
                     }
                   })}
@@ -172,10 +173,10 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
                           <div className={`transition-all duration-300 ease-in-out ${openFolders[`quiz-${idx}`] ? 'max-h-[50vh] opacity-100 overflow-y-auto custom-scrollbar' : 'max-h-0 opacity-0 overflow-hidden'}`}>
                             <div className="border-t border-neutral-200 bg-white p-2 flex flex-col">
                               {quiz.items.map((item, i) => (
-                                <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-3 text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-50 rounded-lg transition-colors">
+                                <ResourceLink key={i} resourceTitle={item.label} href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-3 text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-50 rounded-lg transition-colors">
                                   <ExternalLink size={14} className="text-neutral-300" />
                                   {item.label}
-                                </a>
+                                </ResourceLink>
                               ))}
                             </div>
                           </div>
@@ -184,13 +185,13 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
                     } 
                     else {
                       return (
-                        <a key={idx} href={quiz.url} target="_blank" rel="noopener noreferrer" className="flex justify-between items-center p-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-xl transition-colors group">
+                        <ResourceLink key={idx} resourceTitle={quiz.label} href={'url' in quiz ? quiz.url : undefined} target="_blank" rel="noopener noreferrer" className="flex justify-between items-center p-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-xl transition-colors group">
                           <div className="flex items-center gap-3">
                             <FileText size={18} className="text-neutral-400 group-hover:text-black transition-colors" />
                             <span className="font-bold text-neutral-700 group-hover:text-black">{quiz.label}</span>
                           </div>
                           <ExternalLink size={16} className="text-neutral-400 group-hover:text-black" />
-                        </a>
+                        </ResourceLink>
                       );
                     }
                   })}
@@ -224,10 +225,10 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
                           <div className={`transition-all duration-300 ease-in-out ${openFolders[`tb-${idx}`] ? 'max-h-[50vh] opacity-100 overflow-y-auto custom-scrollbar' : 'max-h-0 opacity-0 overflow-hidden'}`}>
                             <div className="border-t border-neutral-200 bg-white p-2 flex flex-col">
                               {tb.items.map((item, i) => (
-                                <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-3 text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-50 rounded-lg transition-colors">
+                                <ResourceLink key={i} resourceTitle={item.label} href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-3 text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-50 rounded-lg transition-colors">
                                   <ExternalLink size={14} className="text-neutral-300" />
                                   {item.label}
-                                </a>
+                                </ResourceLink>
                               ))}
                             </div>
                           </div>
@@ -236,13 +237,13 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
                     } 
                     else {
                       return (
-                        <a key={idx} href={tb.url} target="_blank" rel="noopener noreferrer" className="flex justify-between items-center p-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-xl transition-colors group">
+                        <ResourceLink key={idx} resourceTitle={tb.label} href={'url' in tb ? tb.url : undefined} target="_blank" rel="noopener noreferrer" className="flex justify-between items-center p-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-xl transition-colors group">
                           <div className="flex items-center gap-3">
                             <FileText size={18} className="text-neutral-400 group-hover:text-black transition-colors" />
                             <span className="font-bold text-neutral-700 group-hover:text-black">{tb.label}</span>
                           </div>
                           <ExternalLink size={16} className="text-neutral-400 group-hover:text-black" />
-                        </a>
+                        </ResourceLink>
                       );
                     }
                   })}
@@ -262,10 +263,10 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
                       <h5 className="text-xs font-bold uppercase tracking-widest text-black mb-4">Mid Exams</h5>
                       <div className="flex flex-col gap-2">
                         {content.mid.map((exam, idx) => (
-                          <a key={idx} href={exam.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-100 p-2 rounded-lg transition-colors group">
+                          <ResourceLink key={idx} resourceTitle={exam.label} href={exam.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-100 p-2 rounded-lg transition-colors group">
                             <span>{exam.label}</span>
                             <ExternalLink size={14} className="text-neutral-300 opacity-0 group-hover:opacity-100" />
-                          </a>
+                          </ResourceLink>
                         ))}
                       </div>
                     </div>
@@ -277,10 +278,10 @@ export function CourseModal({ content, onClose, isCompleted, onToggleComplete }:
                       <h5 className="text-xs font-bold uppercase tracking-widest text-black mb-4">Final Exams</h5>
                       <div className="flex flex-col gap-2">
                         {content.final.map((exam, idx) => (
-                          <a key={idx} href={exam.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-100 p-2 rounded-lg transition-colors group">
+                          <ResourceLink key={idx} resourceTitle={exam.label} href={exam.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-sm font-bold text-neutral-500 hover:text-black hover:bg-neutral-100 p-2 rounded-lg transition-colors group">
                             <span>{exam.label}</span>
                             <ExternalLink size={14} className="text-neutral-300 opacity-0 group-hover:opacity-100" />
-                          </a>
+                          </ResourceLink>
                         ))}
                       </div>
                     </div>

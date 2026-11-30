@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'academic-library' | 'technical-library' | 'about-us' | 'join-us';
+export type PageId = 'home' | 'academic-library' | 'technical-library' | 'about-us';
 
 export interface ResearchPaper {
   id: string;

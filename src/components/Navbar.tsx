@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PageId } from '../types.ts';
 import logoImg from '../assets/logo.svg';
+import { JOIN_URL } from '../data/contact.ts';
 
 interface NavbarProps {
   currentPage: PageId;
@@ -10,12 +11,20 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // شلنا 'join-us' من المصفوفة لأنها بطلت صفحة داخلية
   const navLinks: { label: string; page: PageId }[] = [
     { label: 'Academic library', page: 'academic-library' },
     { label: 'Technical library', page: 'technical-library' },
     { label: 'About us', page: 'about-us' },
   ];
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMenuOpen]);
 
   const handleNavClick = (page: PageId) => {
     onNavigate(page);
@@ -38,24 +47,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
       {/* NAVBAR (fixed, z-index: 10) */}
       <header className="fixed top-0 left-0 right-0 z-10 flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5 bg-transparent">
         {/* Logo (left) */}
-        <div
+        <button
+          type="button"
           onClick={() => handleNavClick('home')}
-          className="flex items-center cursor-pointer group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black rounded-xs"
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleNavClick('home');
-          }}
+          className="flex items-center cursor-pointer group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black rounded-xs bg-transparent border-0 p-0"
           aria-label="ATHAR home"
         >
           <img
             src={logoImg}
-            alt="ATHAR Logo"
+            alt=""
             width={1024}
             height={1024}
             className="h-7 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
-        </div>
+        </button>
 
         {/* Desktop nav links (center, hidden below md) */}
         <nav
@@ -67,6 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               <button
                 type="button"
                 onClick={() => handleNavClick(item.page)}
+                aria-current={currentPage === item.page ? 'page' : undefined}
                 className={`transition-opacity cursor-pointer bg-transparent border-0 p-0 text-[23px] text-black hover:opacity-60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black rounded-xs ${
                   currentPage === item.page ? 'font-medium underline underline-offset-4' : ''
                 }`}
@@ -74,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 {item.label}
               </button>
               {index < navLinks.length - 1 && (
-                <span className="select-none mx-2 text-neutral-400 font-light" aria-hidden="true">
+                <span className="mx-2 text-neutral-400 font-light" aria-hidden="true">
                   ∙
                 </span>
               )}
@@ -82,10 +88,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           ))}
         </nav>
 
-        {/* Desktop CTA (right, hidden below md): Join us (الآن رابط خارجي) */}
+        {/* Desktop CTA (right, hidden below md) */}
         <div className="hidden md:block">
           <a
-            href="https://tally.so/r/0Vrbz0"
+            href={JOIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[23px] text-black underline underline-offset-2 hover:opacity-60 transition-opacity cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black rounded-xs"
@@ -98,8 +104,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         <button
           type="button"
           aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="relative z-30 flex flex-col gap-[5px] md:hidden cursor-pointer p-2 focus-visible:outline-none"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          className="relative z-30 flex flex-col gap-[5px] md:hidden cursor-pointer p-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
         >
           <div
             className={`w-6 h-[2px] bg-black transition-all duration-300 ${
@@ -119,18 +127,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         </button>
       </header>
 
-      {/* Mobile overlay (z-index: 9) */}
+      {/* Mobile overlay (z-index: 9) — hidden and inert when closed so Tab
+          never reaches invisible links. */}
       <div
+        id="mobile-navigation"
+        inert={!isMenuOpen}
         className={`fixed inset-0 z-[9] bg-white/95 flex flex-col justify-center px-8 gap-8 transition-all duration-300 md:hidden ${
-          isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          isMenuOpen
+            ? 'opacity-100 visible pointer-events-auto'
+            : 'opacity-0 invisible pointer-events-none'
         }`}
       >
         <button
           type="button"
           onClick={() => handleNavClick('home')}
+          aria-current={currentPage === 'home' ? 'page' : undefined}
           className="flex items-center gap-3 text-left text-[32px] font-medium text-black hover:opacity-60 transition-opacity cursor-pointer bg-transparent border-0 p-0"
         >
-          <img src={logoImg} alt="ATHAR Logo" width={1024} height={1024} className="h-9 w-auto object-contain" />
+          <img src={logoImg} alt="" width={1024} height={1024} className="h-9 w-auto object-contain" />
           <span>Home</span>
         </button>
         {navLinks.map((item) => (
@@ -138,6 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             key={item.page}
             type="button"
             onClick={() => handleNavClick(item.page)}
+            aria-current={currentPage === item.page ? 'page' : undefined}
             className={`text-left text-[32px] font-medium text-black hover:opacity-60 transition-opacity cursor-pointer bg-transparent border-0 p-0 ${
               currentPage === item.page ? 'underline underline-offset-4' : ''
             }`}
@@ -145,10 +160,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             {item.label}
           </button>
         ))}
-        
-        {/* رابط الموبايل الخارجي */}
+
         <a
-          href="https://tally.so/r/dWB1GN"
+          href={JOIN_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="text-left text-[32px] font-medium text-black underline underline-offset-4 hover:opacity-60 transition-opacity cursor-pointer bg-transparent border-0 p-0"

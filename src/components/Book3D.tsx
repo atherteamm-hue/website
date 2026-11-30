@@ -1,5 +1,6 @@
 // src/components/Book3D.tsx
 import React from 'react';
+import { ResourceLink } from './ResourceLink.tsx';
 
 interface Book3DProps {
   title: string;
@@ -15,7 +16,7 @@ export function Book3D({ title, url, coverUrl, isArabic, isSolution }: Book3DPro
     : "relative w-full h-full transition-all duration-500 ease-out [transform-style:preserve-3d] [transform:rotateY(-30deg)] group-hover:[transform:rotateY(-38deg)_translateY(-8px)]";
 
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-6 w-40 outline-none">
+    <ResourceLink resourceTitle={title} href={url} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-6 w-40 outline-none">
       
       <div className="relative w-32 h-44 [perspective:1000px]">
         
@@ -24,7 +25,18 @@ export function Book3D({ title, url, coverUrl, isArabic, isSolution }: Book3DPro
           {/* 1. الغلاف الأمامي */}
           <div className="absolute inset-0 [transform:translateZ(12px)] bg-white rounded-[2px] shadow-sm border border-neutral-300 overflow-hidden">
             {coverUrl ? (
-              <img src={coverUrl} alt={title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              <picture>
+                <source srcSet={coverUrl.replace(/\.webp(?:[?#].*)?$/i, '.avif')} type="image/avif" />
+                <img
+                  src={coverUrl}
+                  alt={title}
+                  width={128}
+                  height={176}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </picture>
             ) : (
               <div className="w-full h-full bg-neutral-100 flex items-center justify-center text-xs font-bold text-neutral-400 text-center p-2">No Cover</div>
             )}
@@ -90,6 +102,6 @@ export function Book3D({ title, url, coverUrl, isArabic, isSolution }: Book3DPro
       <span className="text-black text-xs font-bold text-center leading-tight group-hover:text-neutral-500 transition-colors mt-2" dir={isArabic ? "rtl" : "ltr"}>
         {title}
       </span>
-    </a>
+    </ResourceLink>
   );
 }

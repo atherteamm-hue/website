@@ -14,6 +14,14 @@ export function useTypewriter(
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    // Respect the OS setting in JS too — the global CSS off-switch can't stop
+    // a timer-driven effect, so paint the final line immediately instead.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayed(text);
+      setDone(true);
+      return;
+    }
+
     let intervalId: number | undefined;
     let currentIndex = 0;
 

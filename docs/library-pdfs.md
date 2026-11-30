@@ -1,9 +1,9 @@
 # Library PDF hosting
 
-The academic library PDFs are no longer stored in this repository. They are
-published as assets on the [`library-pdfs-v1`][release] GitHub release, and the
-site links directly to those asset URLs. Keeping them out of `public/` keeps the
-GitHub Pages artifact small, so deployments stay fast.
+The academic library PDFs and DOCX templates are no longer stored in this
+repository. They are published as assets on the [`library-pdfs-v1`][release]
+GitHub release, and the site links directly to those asset URLs. Keeping them
+out of `public/` keeps the GitHub Pages artifact small, so deployments stay fast.
 
 [release]: https://github.com/atherteamm-hue/website/releases/tag/library-pdfs-v1
 
@@ -24,6 +24,11 @@ How it fits together:
    `curriculumData.ts` to the asset name.
 
 Keep the release published: deleting it breaks every PDF link on the site.
+Run `npm run check:links` after uploading to verify that every mapped asset is
+still reachable; CI also runs it weekly.
 
-GitHub serves release assets with `Content-Disposition: attachment`, so clicking
-a library link downloads the PDF instead of opening it in the browser's viewer.
+GitHub serves release assets with `Content-Disposition: attachment` and without
+`Access-Control-Allow-Origin` on the final redirect, so clicking a library link
+downloads the file and a cross-origin PDF.js fetch cannot read it. PDF links
+open the in-app viewer first; when the browser blocks the fetch, the viewer
+offers a Google Docs preview in a new tab plus an explicit download link.

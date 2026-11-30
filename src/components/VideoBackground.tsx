@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { assetUrl } from '../utils/assetUrl.ts';
 
 interface VideoBackgroundProps {
   dimmed?: boolean;
@@ -33,16 +34,16 @@ export const VideoBackground: React.FC<VideoBackgroundProps> = ({ dimmed = false
   // reduced motion). The poster layer then becomes the visible background.
   const [posterOnly, setPosterOnly] = useState(false);
 
-  const baseUrl = import.meta.env.BASE_URL || './';
-  const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  // Resolve against the deployed site root, not the current route: the video
+  // and poster must work from `/academic-library/` and from a Pages subpath.
   // H.264/MP4 first (universal support + hardware decode), VP9/WebM as a
   // fallback for builds that ship without an H.264 decoder.
-  const videoSrc = `${cleanBase}mainframe-aria.mp4`;
-  const videoSrcWebm = `${cleanBase}mainframe-aria.webm`;
+  const videoSrc = assetUrl('mainframe-aria.mp4');
+  const videoSrcWebm = assetUrl('mainframe-aria.webm');
   // Much smaller encode for phones — a 4G phone has no business pulling the
   // 1080p file when it is only ever shown at ~390 CSS pixels wide.
-  const videoSrcMobile = `${cleanBase}mainframe-aria-mobile.mp4`;
-  const posterSrc = `${cleanBase}mainframe-aria-poster.jpg`;
+  const videoSrcMobile = assetUrl('mainframe-aria-mobile.mp4');
+  const posterSrc = assetUrl('mainframe-aria-poster.jpg');
 
   // ── Playback ────────────────────────────────────────────────────────────
   // The clip is a scrubbable element: the frame follows the pointer/finger
