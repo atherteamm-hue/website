@@ -9,7 +9,6 @@ import { naturalScienceCourses } from './curriculum/naturalSciences.ts';
 import { digitalCourses } from './curriculum/digital.ts';
 import { electricalCourses } from './curriculum/electrical.ts';
 import { electronicsCourses } from './curriculum/electronics.ts';
-import { mechanicsCourses } from './curriculum/mechanics.ts';
 import { automationCourses } from './curriculum/automation.ts';
 
 export type { Course, CourseContent } from './curriculum/types.ts';
@@ -23,7 +22,6 @@ export const curriculumData: Record<string, Course> = {
   ...digitalCourses,
   ...electricalCourses,
   ...electronicsCourses,
-  ...mechanicsCourses,
   ...automationCourses,
 };
 
