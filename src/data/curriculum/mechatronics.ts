@@ -1,169 +1,6 @@
 import type { Course } from './types.ts';
 
-export const automationCourses: Record<string, Course> = {
-assembly: { 
-    coords: { x: 26.01, y: 37.34, w: 5.71, h: 5.01 }, 
-    content: {
-      titleEn: "Assembly", 
-      titleAr: "أنظمة المعالجات الدقيقة", 
-      credits: 3,
-      group: 'common-electrical',
-      
-      // 1. Books
-      books: [
-        { 
-          label: "Assembly Language for x86 Processors 7th Ed", 
-          url: "/assembly/books/Assembly_Language_for_x86_Processors_7th_Edition.pdf", 
-          coverUrl: "/BooksCover/Assembly_Language_for_x86_Processors_7th_Edition.webp" 
-        },
-        { 
-          label: "Assembly Language Step-by-Step (Linux) 3rd Ed", 
-          url: "/assembly/books/Assembly_Language_Step_by_Step_Programming_with_Linux_3rd_Edition.pdf", 
-          coverUrl: "/BooksCover/Assembly_Language_Step_by_Step_Programming_with_Linux_3rd_Edition.webp" 
-        }
-      ], 
-      
-      // 2. Videos / Lectures
-      videos: [
-        { label: "CNE", url: "https://youtube.com/playlist?list=PLJwCQtAhsso-kEA-V2NTfm5vXr3tq2fez&si=VF9CgTZrO533lkeE" },
-        { label: "Spark Team", url: "https://youtube.com/playlist?list=PL4Itv3LsZJuzvacR1ReJxHbayiyr7VqhD&si=P3F78zGw4uG9uIbY" },
-        { label: "Zero One Team", url: "https://youtube.com/playlist?list=PLL4N3hz14nvEI2-RTSjySl_BOKfKLsO5r&si=5ORTvnqTl2h1d7kB" },
-        { label: "Omar Eid", url: "https://youtube.com/playlist?list=PLF1ZTFPI256E&si=sHipQlddfz34p5Og" }
-      ],
-
-      // 3. Summaries & Notes
-      summaries: [
-        { label: "Spark Team Notebook", url: "/assembly/notes/Notebook_Microprocessor_Systems_Spark_Summer.pdf" },
-        { label: "Zero One Team Notebook (Nour El-Zein)", url: "/assembly/notes/Notebook_Assembly_ZeroOne_Summer2023_Nour_ElZein.pdf" },
-        { label: "Dr. M. Roz Slides", url: "/assembly/notes/Slides_Microprocessor_Interfacing_MRoz.pdf" }
-      ], 
-
-      // 4. Quizzes (مرتبة تنازلياً)
-      quizzes: [
-        {
-          label: "Quizzes",
-          type: 'folder',
-          items: [
-            { label: "2026", url: "/assembly/pastpapers/quizzes/Quiz_Online_2026.pdf" },
-            { label: "2025", url: "/assembly/pastpapers/quizzes/Quiz_2025.pdf" }
-          ]
-        }
-      ],
-
-      // 5. Test Banks
-      testBanks: [
-        {
-          label: "Test Banks",
-          type: 'folder',
-          items: [
-            { label: "Test Bank by MAE", url: "/assembly/pastpapers/test banks/Assembly Test Bank By MAE.pdf" }
-          ]
-        }
-      ],
-      
-      // 6. Mid Exams (مرتبة تنازلياً)
-      mid: [
-        { label: "2026", url: "/assembly/pastpapers/midterm/Midterm_2026.pdf" },
-        { label: "2025", url: "/assembly/pastpapers/midterm/Midterm_2025.pdf" },
-        { label: "2023", url: "/assembly/pastpapers/midterm/Midterm_2023.pdf" },
-        { label: "2022", url: "/assembly/pastpapers/midterm/Midterm_2022.pdf" },
-        { label: "2022", url: "/assembly/pastpapers/midterm/Midterm_2022_Copy.pdf" },
-        { label: "2021", url: "/assembly/pastpapers/midterm/Midterm_2021.pdf" },
-        { label: "Screen", url: "/assembly/pastpapers/midterm/Midterm_Moodle_Quiz_Screens.pdf" },
-        { label: "2018", url: "/assembly/pastpapers/midterm/Midterm_2018.pdf" },
-        { label: "2016", url: "/assembly/pastpapers/midterm/Midterm_2016.pdf" }
-      ], 
-      final: [
-        { label: "2025", url: "/assembly/pastpapers/final/Final_2025.pdf" },
-        { label: "2023", url: "/assembly/pastpapers/final/Final_2023.pdf" },
-        { label: "2022", url: "/assembly/pastpapers/final/Final_2022_Arab_Academy.pdf" },
-        { label: "2022", url: "/assembly/pastpapers/final/Final_2022_El_Soor.pdf" },
-        { label: "Screen", url: "/assembly/pastpapers/final/Final_Moodle_Quiz_Screens.pdf" },
-        { label: "Final", url: "/assembly/pastpapers/final/Final_Undated.pdf" }
-      ]
-    } 
-  },
-assembly_lab: { 
-    coords: { x: 16.2, y: 36.43, w: 6.85, h: 6.37 }, 
-    content: {
-      titleEn: "Assembly Lab", titleAr: "مختبر أنظمة المعالجات الدقيقة", credits: 1,
-      group: 'common-electrical',
-      books: [],
-      summaries: [
-        { label: "Summary Assembly Lab", url: "/aseembly_lab/summarize/Summary_Assembly-Lab.pdf" },
-        { label: "Summary Interrupts", url: "/aseembly_lab/summarize/Summary_Interrupts.pdf" },
-        { label: "Summary String Instructions", url: "/aseembly_lab/summarize/Summary_String-Instructions.pdf" },
-        {
-          label: "Pre-Lab Templates",
-          type: 'folder',
-          items: [
-            { label: "PreLab Lab 02", url: "/aseembly_lab/books/PreLab_Template_Lab-02.docx" },
-            { label: "PreLab Lab 03", url: "/aseembly_lab/books/PreLab_Template_Lab-03.docx" },
-            { label: "PreLab Lab 04", url: "/aseembly_lab/books/PreLab_Template_Lab-04.docx" },
-            { label: "PreLab Lab 05", url: "/aseembly_lab/books/PreLab_Template_Lab-05.docx" },
-            { label: "PreLab Lab 06", url: "/aseembly_lab/books/PreLab_Template_Lab-06.docx" },
-            { label: "PreLab Lab 07", url: "/aseembly_lab/books/PreLab_Template_Lab-07.docx" },
-            { label: "PreLab Lab 08 Part 1", url: "/aseembly_lab/books/PreLab_Template_Lab-08_Part-1.docx" },
-            { label: "PreLab Lab 08 Part 2", url: "/aseembly_lab/books/PreLab_Template_Lab-08_Part-2.docx" },
-            { label: "PreLab Lab 09 Part 1", url: "/aseembly_lab/books/PreLab_Template_Lab-09_Part-1.docx" },
-            { label: "PreLab Lab 09 Part 2", url: "/aseembly_lab/books/PreLab_Template_Lab-09_Part-2.docx" },
-            { label: "PreLab Lab 10", url: "/aseembly_lab/books/PreLab_Template_Lab-10.docx" },
-            { label: "PreLab Lab 10 Copy", url: "/aseembly_lab/books/PreLab_Template_Lab-10_copy2.docx" },
-            { label: "Guide Emulator Setup", url: "/aseembly_lab/books/Guide_Emulator-Setup.pdf" }
-          ]
-        },
-        {
-          label: "Solved Pre-Labs",
-          type: 'folder',
-          items: [
-            { label: "Solved PreLab Lab 02", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-02.pdf" },
-            { label: "Solved PreLab Lab 03", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-03.pdf" },
-            { label: "Solved PreLab Lab 04", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-04.pdf" },
-            { label: "Solved PreLab Lab 05", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-05.pdf" },
-            { label: "Solved PreLab Lab 06", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-06.pdf" },
-            { label: "Solved PreLab Lab 07", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-07.pdf" },
-            { label: "Solved PreLab Lab 08", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-08.pdf" },
-            { label: "Solved PreLab Lab 08 Alt", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-08_Alt.pdf" },
-            { label: "Solved PreLab Lab 09", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-09.pdf" },
-            { label: "Solved PreLab Lab 09 Alt", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-09_Alt.pdf" },
-            { label: "Solved PreLab Lab 10", url: "/aseembly_lab/summarize/Solved-PreLab_Lab-10.pdf" },
-            { label: "Solved PreLab Extra", url: "/aseembly_lab/summarize/Solved-PreLab_Extra.pdf" }
-          ]
-        }
-      ], 
-      videos: [
-        { label: "Omar Eid", url: "https://youtube.com/playlist?list=PLF1ZTFPI256E&si=At61KLwEFrMCNOmk" }
-      ], 
-      mid: [
-        { label: "2023", url: "/aseembly_lab/past papers/mid/Midterm_2023.pdf" },
-        { label: "Mid", url: "/aseembly_lab/past papers/mid/Midterm_Scanned.pdf" }
-      ], 
-      final: [
-        { label: "2024", url: "/aseembly_lab/past papers/final/Final_2024.pdf" },
-        { label: "2024", url: "/aseembly_lab/past papers/final/Final_Microprocessor-Systems-Lab_2023-2024.pdf" },
-        { label: "2023", url: "/aseembly_lab/past papers/final/Final_2023.pdf" },
-        { label: "2022", url: "/aseembly_lab/past papers/final/Final_2022.pdf" },
-        { label: "2022", url: "/aseembly_lab/past papers/final/Final_2022_copy2.pdf" },
-        { label: "Final", url: "/aseembly_lab/past papers/final/Final_Scanned.pdf" }
-      ]
-    } 
-  },
-sensors: { 
-    coords: { x: 26.36, y: 50.76, w: 5.24, h: 5.46 }, 
-    content: {
-      titleEn: "Sensors and Actuators", titleAr: "المجسات والمشغلات", credits: 3,
-      group: 'mechatronics',
-      books: [], summaries: [], videos: [], mid: [], final: []
-    } 
-  },
-sensors_lab: { 
-    coords: { x: 16.66, y: 48.94, w: 6.84, h: 9.1 }, 
-    content: {
-      titleEn: "Sensors Lab", titleAr: "مختبر المجسات والمشغلات", credits: 1,
-      group: 'mechatronics',
-      books: [], summaries: [], videos: [], mid: [], final: []
-    } 
-  },
+export const mechatronicsCourses: Record<string, Course> = {
 industrial_processes: { 
     coords: { x: 44.95, y: 43.94, w: 6.62, h: 5.46 }, 
     content: {
@@ -200,81 +37,34 @@ industrial_processes: {
       ]
     } 
   },
-industrial_processes_Lab: { 
-    coords: { x: 33.41, y: 37.33, w: 8.05, h: 6.55 }, 
+
+advance_control: { 
+    coords: { x: 55.91, y: 57.13, w: 5.59, h: 5.24 }, 
     content: {
-      titleEn: "Industrial Processes Lab", titleAr: "مختبر التجهيزات الصناعية والتحكم", credits: 1,
-      group: 'mechatronics',
-      books: [
-        { 
-          label: "Process Control Lab Manual", 
-          url: "/Process Control Lab/books/process-control-lab-manual.pdf", 
-          coverUrl: "/BooksCover/process-control-lab-manual.webp" 
-        }
-      ], 
-      summaries: [
-        { label: "Lab Summary", url: "/Process Control Lab/summarize/lab-summary.pdf" }
-      ], 
-      videos: [], 
-      mid: [
-        { label: "Mid", url: "/Process Control Lab/past-papers/mid/mid-paper-page1.jpg" },
-        { label: "Mid", url: "/Process Control Lab/past-papers/mid/mid-paper-page2.jpg" }
-      ], 
-      final: [
-        { label: "2026", url: "/Process Control Lab/past-papers/final/final-2026-page1-alt-photo.jpeg" },
-        { label: "2026", url: "/Process Control Lab/past-papers/final/final-2026-page1.jpeg" },
-        { label: "2026", url: "/Process Control Lab/past-papers/final/final-2026-page2.jpeg" }
-      ]
-    } 
-  },
-eng_materials: { 
-    coords: { x: 45.07, y: 54.76, w: 6.27, h: 6.82 }, 
-    content: {
-      titleEn: "Applied Engineering Materials", titleAr: "المواد الهندسية التطبيقية", credits: 3,
+      titleEn: "Advanced Control", titleAr: "تحكم متقدم", credits: 3,
       group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
-hydraulic_drive: { 
-    coords: { x: 41.53, y: 66.92, w: 6.5, h: 5.46 }, 
+
+cam_cad: { 
+    coords: { x: 34, y: 52.36, w: 6.28, h: 6.59 }, 
     content: {
-      titleEn: "Hydraulic Drive", titleAr: "قيادة هيدروليكية", credits: 3,
+      titleEn: "CAM/CAD", titleAr: "تصميم عناصر الالة والتصميم بالحاسوب", credits: 3,
       group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
-hydraulic_lab: { 
-    coords: { x: 52.14, y: 66.23, w: 8.45, h: 6.37 }, 
+
+cnc: { 
+    coords: { x: 43.81, y: 88.3, w: 5.48, h: 5.46 }, 
     content: {
-      titleEn: "Hydraulic Lab", titleAr: "مختبر هيدروليك", credits: 1,
+      titleEn: "CNC", titleAr: "تحكم رقمي باستخدام الحاسوب", credits: 3,
       group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
-robotics_dynamics: { 
-    coords: { x: 31.03, y: 73.06, w: 6.28, h: 7.05 }, 
-    content: {
-      titleEn: "Robotics Dynamics", titleAr: "ديناميكا الروبوتات", credits: 3,
-      group: 'mechatronics',
-      books: [], summaries: [], videos: [], mid: [], final: []
-    } 
-  },
-robotics_lab: { 
-    coords: { x: 18.6, y: 61.68, w: 7.98, h: 8.65 }, 
-    content: {
-      titleEn: "Robotics Lab", titleAr: "مختبر روبوتات", credits: 1,
-      group: 'mechatronics',
-      books: [], summaries: [], videos: [], mid: [], final: []
-    } 
-  },
-mechatronics_design: { 
-    coords: { x: 53.28, y: 80.57, w: 5.48, h: 5.46 }, 
-    content: {
-      titleEn: "Mechatronics Design", titleAr: "تصميم أنظمة ميكاترونكس", credits: 3,
-      group: 'mechatronics',
-      books: [], summaries: [], videos: [], mid: [], final: []
-    } 
-  },
+
 electric_drive: { 
     coords: { x: 63.32, y: 89.34, w: 5.25, h: 5 }, 
     content: {
@@ -353,6 +143,7 @@ electric_drive: {
       ]
     } 
   },
+
 electric_drive_lab: { 
     coords: { x: 52.6, y: 88.66, w: 6.73, h: 6.14 }, 
     content: {
@@ -361,29 +152,62 @@ electric_drive_lab: {
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
-renewable_energy: { 
-    coords: { x: 24.42, y: 83.88, w: 6.96, h: 7.05 }, 
+
+hydraulic_drive: { 
+    coords: { x: 41.53, y: 66.92, w: 6.5, h: 5.46 }, 
     content: {
-      titleEn: "Renewable Energy", titleAr: "طاقة متجددة", credits: 3,
+      titleEn: "Hydraulic Drive", titleAr: "قيادة هيدروليكية", credits: 3,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
+    } 
+  },
+
+hydraulic_lab: { 
+    coords: { x: 52.14, y: 66.23, w: 8.45, h: 6.37 }, 
+    content: {
+      titleEn: "Hydraulic Lab", titleAr: "مختبر هيدروليك", credits: 1,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
+    } 
+  },
+
+industrial_processes_Lab: { 
+    coords: { x: 33.41, y: 37.33, w: 8.05, h: 6.55 }, 
+    content: {
+      titleEn: "Industrial Processes Lab", titleAr: "مختبر التجهيزات الصناعية والتحكم", credits: 1,
       group: 'mechatronics',
       books: [
         { 
-          label: "Advances in Renewable Energies", 
-          url: "/11-Renewable energy/books/textbook-advances-renewable-energies.pdf", 
-          coverUrl: "/BooksCover/textbook-advances-renewable-energies.webp" 
-        },
-        { 
-          label: "Renewable and Efficient Electric Power Systems", 
-          url: "/11-Renewable energy/books/textbook-renewable-efficient-power-systems.pdf", 
-          coverUrl: "/BooksCover/textbook-renewable-efficient-power-systems.webp" 
+          label: "Process Control Lab Manual", 
+          url: "/Process Control Lab/books/process-control-lab-manual.pdf", 
+          coverUrl: "/BooksCover/process-control-lab-manual.webp" 
         }
       ], 
-      summaries: [], 
+      summaries: [
+        { label: "Lab Summary", url: "/Process Control Lab/summarize/lab-summary.pdf" }
+      ], 
       videos: [], 
-      mid: [], 
-      final: []
+      mid: [
+        { label: "Mid", url: "/Process Control Lab/past-papers/mid/mid-paper-page1.jpg" },
+        { label: "Mid", url: "/Process Control Lab/past-papers/mid/mid-paper-page2.jpg" }
+      ], 
+      final: [
+        { label: "2026", url: "/Process Control Lab/past-papers/final/final-2026-page1-alt-photo.jpeg" },
+        { label: "2026", url: "/Process Control Lab/past-papers/final/final-2026-page1.jpeg" },
+        { label: "2026", url: "/Process Control Lab/past-papers/final/final-2026-page2.jpeg" }
+      ]
     } 
   },
+
+mechatronics_design: { 
+    coords: { x: 53.28, y: 80.57, w: 5.48, h: 5.46 }, 
+    content: {
+      titleEn: "Mechatronics Design", titleAr: "تصميم أنظمة ميكاترونكس", credits: 3,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
+    } 
+  },
+
 mems: { 
     coords: { x: 35.6, y: 88.07, w: 5.25, h: 5.46 }, 
     content: {
@@ -412,46 +236,168 @@ mems: {
       final: []
     } 
   },
-cnc: { 
-    coords: { x: 43.81, y: 88.3, w: 5.48, h: 5.46 }, 
+
+plc: { 
+    coords: { x: 73.71, y: 65.78, w: 6.84, h: 5.46 }, 
     content: {
-      titleEn: "CNC", titleAr: "تحكم رقمي باستخدام الحاسوب", credits: 3,
+      titleEn: "PLC", titleAr: "متحكمات منطقية مبرمجة", credits: 3,
+      group: 'mechatronics',
+      books: [
+        { 
+          label: "Ourdev PLC Book", 
+          url: "/plc/books/plc_book_01_ourdev.pdf", 
+          coverUrl: "/BooksCover/plc_book_01_ourdev.webp" 
+        },
+        { 
+          label: "Process Control Instrumentation Technology", 
+          url: "/plc/books/plc_book_02_process_control_instrumentation_technology.pdf", 
+          coverUrl: "/BooksCover/plc_book_02_process_control_instrumentation_technology.webp" 
+        },
+        { 
+          label: "Programmable Logic Controllers - Petruzella", 
+          url: "/plc/books/plc_book_03_programmable_logic_controllers_petruzella.pdf", 
+          coverUrl: "/BooksCover/plc_book_03_programmable_logic_controllers_petruzella.webp" 
+        }
+      ], 
+      summaries: [
+        { label: "Timers & Counters Example", url: "/plc/summaries/plc_summary_01_timers_counters_example.pdf" },
+        { label: "PLC Slides", url: "/plc/summaries/plc_summary_02_plc_slides.pdf" },
+        { label: "Dr. Moezz Alsalahat", url: "/plc/summaries/plc_summary_03_dr_moezz_alsalahat.pdf" },
+        { label: "PLC Summary", url: "/plc/summaries/plc_summary_04_summary.pdf" },
+        { label: "PLC Theory Summary", url: "/plc/summaries/plc_summary_05_summary_plc_theory.pdf" }
+      ], 
+      videos: [], 
+      quizzes: [],
+      mid: [
+        { label: "2025", url: "/plc/pastpapers/plc_pastpaper_08_mid_2025.pdf" },
+        { label: "2025", url: "/plc/pastpapers/plc_pastpaper_10_mid_2025_mae.pdf" },
+        { label: "2024", url: "/plc/pastpapers/plc_pastpaper_07_mid_2024.pdf" },
+        { label: "2023", url: "/plc/pastpapers/plc_pastpaper_06_mid_2023.pdf" },
+        { label: "2016", url: "/plc/pastpapers/plc_pastpaper_05_mid_2016.pdf" },
+        { label: "2016", url: "/plc/pastpapers/plc_pastpaper_04_mid_2016_exam.pdf" }
+      ], 
+      final: [
+        { label: "2024", url: "/plc/pastpapers/plc_pastpaper_01_final_2024.pdf" },
+        { label: "Screen", url: "/plc/pastpapers/plc_pastpaper_03_final_screens.pdf" },
+        { label: "Final", url: "/plc/pastpapers/plc_pastpaper_02_final_mcqs.pdf" },
+        { label: "Final", url: "/plc/pastpapers/plc_pastpaper_09_final_mahmoud.pdf" }
+      ]
+    } 
+  },
+
+plc_lab: { 
+    coords: { x: 74.51, y: 81.7, w: 5.24, h: 6.6 }, 
+    content: {
+      titleEn: "PLC Lab", titleAr: "مختبر PLC", credits: 1,
+      group: 'mechatronics',
+      books: [
+        { 
+          label: "PLC Lab Manual", 
+          url: "/PLC Lab/books/plc-lab-manual.pdf", 
+          coverUrl: "/BooksCover/plc-lab-manual.webp" 
+        }
+      ], 
+      summaries: [
+        { label: "Lab Reports", url: "/PLC Lab/summarize/lab-reports.pdf" },
+        { label: "Lab Summary", url: "/PLC Lab/summarize/lab-summary.pdf" },
+        { label: "Summary Mohammad Mahmoud", url: "/PLC Lab/summarize/summary-mohammad-mahmoud.pdf" }
+      ], 
+      videos: [], 
+      mid: [], 
+      final: [
+        { label: "Final", url: "/PLC Lab/past-papers/final/final-electronic-exam.pdf" }
+      ]
+    } 
+  },
+
+power_electronics: { 
+    coords: { x: 80.44, y: 57.36, w: 5.7, h: 5.23 }, 
+    content: {
+      titleEn: "Power Electronics", titleAr: "إلكترونيات القدرة", credits: 3,
+      group: 'mechatronics',
+      books: [
+        { 
+          label: "Power Electronics Converters Applications and Design", 
+          url: "/power/books/Book_Power-Electronics_Converters-Applications-and-Design.pdf", 
+          coverUrl: "/BooksCover/Book_Power-Electronics_Converters-Applications-and-Design.webp" 
+        },
+        { 
+          label: "Power Electronics Daniel W Hart", 
+          url: "/power/books/Book_Power-Electronics_Daniel-W-Hart.pdf", 
+          coverUrl: "/BooksCover/Book_Power-Electronics_Daniel-W-Hart.webp" 
+        },
+        { 
+          label: "Power Electronics Handbook Muhammad H Rashid", 
+          url: "/power/books/Book_Power-Electronics-Handbook_Muhammad-H-Rashid.pdf", 
+          coverUrl: "/BooksCover/Book_Power-Electronics-Handbook_Muhammad-H-Rashid.webp" 
+        },
+        { 
+          label: "Power Semiconductor Circuits Dewan Straughen", 
+          url: "/power/books/Book_Power-Semiconductor-Circuits_Dewan-Straughen.pdf", 
+          coverUrl: "/BooksCover/Book_Power-Semiconductor-Circuits_Dewan-Straughen.webp" 
+        },
+         { 
+          label: "Power electronics arabic", 
+          url: "/power/books/power electronics arabic.pdf", 
+          coverUrl: "/BooksCover/power electronics arabic.webp",
+          isArabic: true
+        }
+      ], 
+      summaries: [
+        {
+          label: "Course Slides",
+          type: 'folder',
+          items: [
+            { label: "Chapter 01", url: "/power/summarize/Slides_Chapter-01.pdf" },
+            { label: "Chapter 02 Power Calculations", url: "/power/summarize/Slides_Chapter-02_Power-Calculations.pdf" },
+            { label: "Chapter 03 Half Wave Rectifiers", url: "/power/summarize/Slides_Chapter-03_Half-Wave-Rectifiers.pdf" },
+            { label: "Chapter 04 Full Wave Rectifiers", url: "/power/summarize/Slides_Chapter-04_Full-Wave-Rectifiers.pdf" },
+            { label: "Chapter 04 3 Three Phase Controlled Rectifiers", url: "/power/summarize/Slides_Chapter-04-3_Three-Phase-Controlled-Rectifiers.pdf" },
+            { label: "Chapter 04 3 Three Phase Uncontrolled Rectifiers", url: "/power/summarize/Slides_Chapter-04-3_Three-Phase-Uncontrolled-Rectifiers.pdf" },
+            { label: "Chapter 04 4 Three Phase Full Wave Controlled Rectifiers", url: "/power/summarize/Slides_Chapter-04-4_Three-Phase-Full-Wave-Controlled-Rectifiers.pdf" },
+            { label: "Chapter 05 AC Voltage Controllers", url: "/power/summarize/Slides_Chapter-05_AC-Voltage-Controllers.pdf" },
+            { label: "Chapter 06 DC DC Converters", url: "/power/summarize/Slides_Chapter-06_DC-DC-Converters.pdf" },
+            { label: "DC DC Converters 1", url: "/power/summarize/Slides_DC-DC-Converters-1.pdf" },
+            { label: "Inverters 1", url: "/power/summarize/Slides_Inverters-1.pdf" }
+          ]
+        },
+        { label: "Summary SPARK Scanned Notes", url: "/power/summarize/Summary_SPARK_Scanned-Notes.pdf" },
+        { label: "joengineer Website", url: "https://joengineer656.github.io/university-courses/power-electronics/" }
+        
+      ], 
+      videos: [
+        { label: "Spectrum", url: "https://www.youtube.com/playlist?list=PLRNaExsfJ1qtLOy1R4l4n-r1Qnz8JMdNg" }
+      ], 
+      quizzes: [
+        {
+          label: "Quizzes",
+          type: 'folder',
+          items: [
+            { label: "Quizzes MCQ", url: "/power/past papers/quizzes/Quizzes_Power-Electronics-MCQ.pdf" }
+          ]
+        }
+      ],
+      mid: [
+        { label: "2025", url: "/power/past papers/mid/Mid_2025_Power-Electronics.pdf" },
+        { label: "2017", url: "/power/past papers/mid/Midterm_2017.pdf" },
+        { label: "Mid", url: "/power/past papers/Past-Years-Questions_Power-Electronics.pdf" },
+        { label: "Mid", url: "/power/past papers/Past-Years-Solved_Power-Electronics_SPARK-Team.pdf" }
+      ], 
+      final: [
+        { label: "Final", url: "/power/past papers/Past-Years-Solved_Power-Electronics_SPARK-Team.pdf" }
+      ]
+    } 
+  },
+
+power_electronics_lab: { 
+    coords: { x: 91.16, y: 56.91, w: 6.85, h: 6.37 }, 
+    content: {
+      titleEn: "Power Electronics Lab", titleAr: "مختبر إلكترونيات القدرة", credits: 1,
       group: 'mechatronics',
       books: [], summaries: [], videos: [], mid: [], final: []
     } 
   },
-robotics_eng: { 
-    coords: { x: 19.51, y: 72.83, w: 6.5, h: 5.46 }, 
-    content: {
-      titleEn: "Robotics Engineering", titleAr: "هندسة روبوتات", credits: 3,
-      group: 'mechatronics',
-      books: [], summaries: [], videos: [], mid: [], final: []
-    } 
-  },
-scada: { 
-    coords: { x: 90.71, y: 66.69, w: 6.5, h: 5.69 }, 
-    content: {
-      titleEn: "SCADA", titleAr: "التحكم الاشرافي والتقاط البيانات ", credits: 3,
-      group: 'mechatronics',
-      books: [], summaries: [], videos: [], mid: [], final: []
-    } 
-  },
-cam_cad: { 
-    coords: { x: 34, y: 52.36, w: 6.28, h: 6.59 }, 
-    content: {
-      titleEn: "CAM/CAD", titleAr: "تصميم عناصر الالة والتصميم بالحاسوب", credits: 3,
-      group: 'mechatronics',
-      books: [], summaries: [], videos: [], mid: [], final: []
-    } 
-  },
-special_topics: { 
-    coords: { x: 30.92, y: 62.82, w: 6.16, h: 6.83 }, 
-    content: {
-      titleEn: "Special Topics", titleAr: "موضوعات خاصة في هندسة الميكاترونكس ", credits: 3,
-      group: 'mechatronics',
-      books: [], summaries: [], videos: [], mid: [], final: []
-    } 
-  },
+
 protection_devices: { 
     coords: { x: 67.2, y: 73.97, w: 6.62, h: 5.46 }, 
     content: {
@@ -592,77 +538,91 @@ protection_devices: {
       ]
     } 
   },
-eng_economy: { 
-    coords: { x: 82.95, y: 3.44, w: 4.9, h: 7.05 }, 
+
+renewable_energy: { 
+    coords: { x: 24.42, y: 83.88, w: 6.96, h: 7.05 }, 
     content: {
-      titleEn: "Engineering Economy", titleAr: "اقتصاد هندسي", credits: 3,
-      group: 'engineering-requirements',
+      titleEn: "Renewable Energy", titleAr: "طاقة متجددة", credits: 3,
+      group: 'mechatronics',
       books: [
         { 
-          label: "Engineering Economy Textbook", 
-          url: "/Engineering Economy/books/textbook-engineering-economy.pdf", 
-          coverUrl: "/BooksCover/textbook-engineering-economy.webp" 
+          label: "Advances in Renewable Energies", 
+          url: "/11-Renewable energy/books/textbook-advances-renewable-energies.pdf", 
+          coverUrl: "/BooksCover/textbook-advances-renewable-energies.webp" 
+        },
+        { 
+          label: "Renewable and Efficient Electric Power Systems", 
+          url: "/11-Renewable energy/books/textbook-renewable-efficient-power-systems.pdf", 
+          coverUrl: "/BooksCover/textbook-renewable-efficient-power-systems.webp" 
         }
       ], 
-      summaries: [
-        { label: "Compound Interest Tables", url: "/Engineering Economy/summarize/compound-interest-tables.pdf" },
-        { label: "Formulas", url: "/Engineering Economy/summarize/formulas-engineering-economy.pdf" },
-        { label: "Mohamed Saeed Summary", url: "/Engineering Economy/summarize/summary-mohamed-saeed.pdf" },
-        { label: "Yaseen Hassan Summary", url: "/Engineering Economy/summarize/summary-yaseen-hassan.pdf" }
-      ], 
-      videos: [
-        { label: "Civil Team", url: "https://youtube.com/playlist?list=PLFz-6NJG8G4T2rkx0XLUHbud1iId0v0pp&si=aUhCNs-4Ap8erp8k" }
-      ], 
-      mid: [
-        { label: "2026", url: "/Engineering Economy/past-papers/mid/mid-2026.pdf" },
-        { label: "2025", url: "/Engineering Economy/past-papers/mid/mid-2025-summer.pdf" },
-        { label: "Screen", url: "/Engineering Economy/past-papers/mid/mid-question-bank-screens.pdf" },
-        { label: "Mid", url: "/Engineering Economy/past-papers/mid/mid-paper-scan.pdf" }
-      ], 
-      final: [
-        { label: "2025", url: "/Engineering Economy/past-papers/final/final-2025-two-versions.pdf" },
-        { label: "Screen", url: "/Engineering Economy/past-papers/final/final-question-bank-screens.pdf" },
-        { label: "Final", url: "/Engineering Economy/past-papers/final/final-past-questions.pdf" }
-      ]
+      summaries: [], 
+      videos: [], 
+      mid: [], 
+      final: []
     } 
   },
-military: { 
-    coords: { x: 82.83, y: 13, w: 5.02, h: 7.28 }, 
+
+robotics_dynamics: { 
+    coords: { x: 31.03, y: 73.06, w: 6.28, h: 7.05 }, 
     content: {
-      titleEn: "Military Sciences", 
-      titleAr: "علوم عسكرية", 
-      credits: 3,
-      group: 'engineering-requirements',
-      
-      books: [
-        { 
-          label: "كتاب المادة", 
-          url: "/Military Sciences/books/textbook-military-science.pdf", 
-          coverUrl: "/BooksCover/textbook-military-science.webp",
-          isArabic: true 
-        }
-      ], 
-      
-      summaries: [
-        { label: "Military Science Summary", url: "/Military Sciences/summarize/summary-military-science.pdf" }
-      ], 
-      
-      videos: [], 
-      
-      quizzes: [],
-      
-      testBanks: [],
-      
-      mid: [
-        { label: "Mid", url: "/Military Sciences/past-papers/mid/mid-part-1.pdf" },
-        { label: "Mid", url: "/Military Sciences/past-papers/mid/mid-part-2.pdf" }
-      ], 
-      
-      final: [
-        { label: "2014", url: "/Military Sciences/past-papers/final/final-2014-scanned.pdf" },
-        { label: "Final", url: "/Military Sciences/past-papers/final/final-past-years-questions.pdf" }
-      ]
+      titleEn: "Robotics Dynamics", titleAr: "ديناميكا الروبوتات", credits: 3,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
+    } 
+  },
+
+robotics_eng: { 
+    coords: { x: 19.51, y: 72.83, w: 6.5, h: 5.46 }, 
+    content: {
+      titleEn: "Robotics Engineering", titleAr: "هندسة روبوتات", credits: 3,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
+    } 
+  },
+
+robotics_lab: { 
+    coords: { x: 18.6, y: 61.68, w: 7.98, h: 8.65 }, 
+    content: {
+      titleEn: "Robotics Lab", titleAr: "مختبر روبوتات", credits: 1,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
+    } 
+  },
+
+scada: { 
+    coords: { x: 90.71, y: 66.69, w: 6.5, h: 5.69 }, 
+    content: {
+      titleEn: "SCADA", titleAr: "التحكم الاشرافي والتقاط البيانات ", credits: 3,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
+    } 
+  },
+
+sensors: { 
+    coords: { x: 26.36, y: 50.76, w: 5.24, h: 5.46 }, 
+    content: {
+      titleEn: "Sensors and Actuators", titleAr: "المجسات والمشغلات", credits: 3,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
+    } 
+  },
+
+sensors_lab: { 
+    coords: { x: 16.66, y: 48.94, w: 6.84, h: 9.1 }, 
+    content: {
+      titleEn: "Sensors Lab", titleAr: "مختبر المجسات والمشغلات", credits: 1,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
+    } 
+  },
+
+special_topics: { 
+    coords: { x: 30.92, y: 62.82, w: 6.16, h: 6.83 }, 
+    content: {
+      titleEn: "Special Topics", titleAr: "موضوعات خاصة في هندسة الميكاترونكس ", credits: 3,
+      group: 'mechatronics',
+      books: [], summaries: [], videos: [], mid: [], final: []
     } 
   }
-
 };

@@ -3,26 +3,17 @@
 import { PDF_RELEASE_ASSETS, PDF_RELEASE_BASE } from './pdfReleaseMap.ts';
 import { assetUrl } from '../utils/assetUrl.ts';
 import type { Course } from './curriculum/types.ts';
-import { humanitiesCourses } from './curriculum/humanities.ts';
-import { mathematicsCourses } from './curriculum/mathematics.ts';
-import { naturalScienceCourses } from './curriculum/naturalSciences.ts';
-import { digitalCourses } from './curriculum/digital.ts';
-import { electricalCourses } from './curriculum/electrical.ts';
-import { electronicsCourses } from './curriculum/electronics.ts';
-import { automationCourses } from './curriculum/automation.ts';
+import { engineeringRequirementsCourses } from './curriculum/engineeringRequirements.ts';
+import { commonElectricalCourses } from './curriculum/commonElectrical.ts';
+import { mechatronicsCourses } from './curriculum/mechatronics.ts';
 
 export type { Course, CourseContent } from './curriculum/types.ts';
 
-// Data is split into focused modules; the spread order below preserves the
-// original key insertion order exactly.
+// Data is split into the three curriculum groups.
 export const curriculumData: Record<string, Course> = {
-  ...humanitiesCourses,
-  ...mathematicsCourses,
-  ...naturalScienceCourses,
-  ...digitalCourses,
-  ...electricalCourses,
-  ...electronicsCourses,
-  ...automationCourses,
+  ...engineeringRequirementsCourses,
+  ...commonElectricalCourses,
+  ...mechatronicsCourses,
 };
 
 // The library PDFs are published as GitHub release assets rather than
