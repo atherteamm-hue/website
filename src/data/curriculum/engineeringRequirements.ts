@@ -62,7 +62,7 @@ eng_materials: {
 cpp: { 
     coords: { x: 28.64, y: 25.28, w: 5.25, h: 5.23 }, 
     content: {
-      titleEn: "C++", titleAr: "البرمجة للمهندسين (C++)", credits: 3,
+      titleEn: "C++", titleAr: "البرمجة للمهندسين (++C)", credits: 3,
       group: 'engineering-requirements',
       books: [
         { 
