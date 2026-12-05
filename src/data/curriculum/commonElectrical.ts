@@ -649,7 +649,10 @@ electrical_machines: {
         }
       ], 
       summaries: [
-        { label: "Spark Team Summary", url: "/electric-machines-1/past_papers/04_ملخص-سبارك.pdf" }
+        { label: "Spark Team Summary", url: "/electric-machines-1/past_papers/04_ملخص-سبارك.pdf" },
+        { label: "Rules Summary by MAE", url: "/electric-machines-1/summarize/02_machines-rules-summary-by-mae.pdf" },
+        { label: "Slides", url: "/electric-machines-1/summarize/03_machine-slides.pdf" },
+        { label: "Eng. Yassin Slides", url: "/electric-machines-1/summarize/01_dr-yassin-machine-slides.pdf" }
       ], 
       videos: [
         { label: "CNE", url: "https://youtube.com/playlist?list=PLJwCQtAhsso9W8OA0W2Dx1sWA1dDqvixz&si=cu7raPTQ9r5PN8Xv" }
