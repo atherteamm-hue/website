@@ -107,7 +107,7 @@ export const PDF_RELEASE_ASSETS: Record<string, string> = {
   "/Circuit_1/Quizzes/Quiz_2.pdf": "Circuit_1_Quizzes_Quiz_2-d0f183e8.pdf",
   "/Circuit_1/Quizzes/Quiz_3.pdf": "Circuit_1_Quizzes_Quiz_3-d58c116f.pdf",
   "/Circuit_1/Summaries/Electric_Circuits_Mid_1_MAE_Athar.pdf": "Electric_Circuits_Mid_1_MAE_Athar.pdf",
-  "/Circuit_1/Summaries/Notebook_Dr_Amjad_AlHindi.pdf": "Circuit_1_Summaries_Notebook_Dr_Amjad_AlHindi-8085712f.pdf",
+  "/Circuit_1/Summaries/Notebook_Dr_Amjad_AlHindi.pdf": "Circuit_1_Summaries_Notebook_Dr_Amjad_AlHindi-v2.pdf",
   "/Circuit_1/Summaries/Slides_Eng_Yaseen_Circuit1.pdf": "Slides_Eng_Yaseen_Circuit1.pdf",
   "/Circuit_1/Summaries/Summary_Spark_Circuit1.pdf": "Summary_Spark_Circuit1.pdf",
   "/Circuit_1/Summaries/Summary_Spark_New_Circuit1.pdf": "Summary_Spark_New_Circuit1.pdf",
