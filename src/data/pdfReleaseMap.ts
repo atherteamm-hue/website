@@ -99,6 +99,7 @@ export const PDF_RELEASE_ASSETS: Record<string, string> = {
   "/Circuit_1/PastPapers/Mid_2025_Sem1_Circuit1.pdf": "Mid_2025_Sem1_Circuit1.pdf",
   "/Circuit_1/PastPapers/Mid_2025_Sem2_Circuit1.pdf": "Mid_2025_Sem2_Circuit1.pdf",
   "/Circuit_1/PastPapers/Mid_2026_Circuit1.pdf": "Mid_2026_Circuit1.pdf",
+  "/Circuit_1/PastPapers/Mid_2026-27_T1_Circuit1.pdf": "Mid_2026-27_T1_Circuit1.pdf",
   "/Circuit_1/PastPapers/Mid_Exam_Circuit1.pdf": "Mid_Exam_Circuit1.pdf",
   "/Circuit_1/PastPapers/Mid_Exam_Circuit1_2.pdf": "Mid_Exam_Circuit1_2.pdf",
   "/Circuit_1/PastPapers/Mid_Makeup_2025_Circuit1.pdf": "Mid_Makeup_2025_Circuit1.pdf",
