@@ -1,4 +1,4 @@
-// Exact rational engine (BigInt) — extracted from matrixMath.ts
+// Exact rational engine (BigInt)
 // ==========================================
 // 0. Exact Rational Engine (BigInt)
 // ==========================================

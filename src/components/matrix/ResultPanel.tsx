@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Layers, Pause, Play } from 'lucide-react';
-import type { Frac, MathStep } from '../../utils/matrixMath';
+import type { Frac, MathStep } from '../../utils/matrix/index';
 import { StepCard } from './StepCard';
 
 interface ResultPanelProps {

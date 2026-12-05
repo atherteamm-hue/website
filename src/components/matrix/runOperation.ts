@@ -6,7 +6,7 @@ import {
   getTransposeSteps, getCofactorSteps, getTraceSteps, getSymmetrySteps,
   getOperationSteps, linearTransformation, dotProductSteps, crossProductSteps,
   angleSteps, projectionSteps, type MathStep
-} from '../../utils/matrixMath';
+} from '../../utils/matrix/index';
 import { parseGrid, parseVec } from './helpers';
 
 export function runOperation(

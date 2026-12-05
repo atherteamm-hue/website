@@ -1,5 +1,5 @@
 import { CheckCircle2 } from 'lucide-react';
-import type { Frac, MathStep } from '../../utils/matrixMath';
+import type { Frac, MathStep } from '../../utils/matrix/index';
 import { MatrixView } from './MatrixView';
 
 const statusStyle: Record<string, { bar: string; pill: string }> = {
