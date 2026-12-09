@@ -549,7 +549,9 @@ control_lab: {
         { label: "Hilmi Nazzal Booklet", url: "/Control Lab/summarize/hilmi-nazzal-booklet-3rd-edition.pdf" },
         { label: "Lab Summary New", url: "/Control Lab/summarize/lab-summary-new.pdf" }
       ], 
-      videos: [], 
+      videos: [
+    { label: "Anas Majdi", url: "https://youtube.com/playlist?list=PLU2kX7wjsVFg&si=-3Q7qCP-4M_yoepv" }
+      ], 
       mid: [
         { label: "2024", url: "/Control Lab/past-papers/mid/mid-2024-2025-solved.pdf" },
         { label: "Mid", url: "/Control Lab/past-papers/mid/mid-izd9-1.pdf" },
