@@ -118,7 +118,6 @@ export function initTechnicalLibrary(root, resolveAsset) {
   const dMeta = root.querySelector("#dMeta");
   const posterArt = root.querySelector("#posterArt");
   const dLines = Array.from(root.querySelectorAll(".d-line"));
-  const inkBlobs = Array.from(root.querySelectorAll(".ink-blob"));
   const dContents = root.querySelector("#dContents");
   const conPillar = root.querySelector("#conPillar");
   const conCode = root.querySelector("#conCode");
@@ -234,8 +233,6 @@ export function initTechnicalLibrary(root, resolveAsset) {
   let onCover = false;
   let isOpen = false;
   let isClosing = false;
-  let inkStart = -1;
-  let inkRunning = false;
   let contentsOpen = false;
 
   // Helpers
@@ -392,10 +389,6 @@ export function initTechnicalLibrary(root, resolveAsset) {
     renderBooks(0.016);
     populateDetail(VOLUMES[active], active);
 
-    for (const blob of inkBlobs) {
-      blob.setAttribute("r", "0");
-    }
-
     const vw = win.innerWidth;
     const vh = win.innerHeight;
     const rect = getActiveCoverRect();
@@ -448,14 +441,6 @@ export function initTechnicalLibrary(root, resolveAsset) {
       );
     });
 
-    inkStart = win.performance.now() + (reducedMotion ? -5000 : 520);
-    inkRunning = true;
-    if (reducedMotion) {
-      for (const blob of inkBlobs) {
-        blob.setAttribute("r", "760");
-      }
-      inkRunning = false;
-    }
     closeBtn.focus({ preventScroll: true });
   }
 
@@ -464,7 +449,6 @@ export function initTechnicalLibrary(root, resolveAsset) {
     if (!isOpen || isClosing) return;
     ensureRunning();
     isClosing = true;
-    inkRunning = false;
     setContents(false);
     detailEl.style.pointerEvents = "none";
 
@@ -504,9 +488,6 @@ export function initTechnicalLibrary(root, resolveAsset) {
       detailEl.style.visibility = "hidden";
       detailEl.getAnimations().forEach((a) => a.cancel());
       dLines.forEach((line) => line.getAnimations().forEach((a) => a.cancel()));
-      for (const blob of inkBlobs) {
-        blob.setAttribute("r", "0");
-      }
       ensureRunning();
     };
   }
@@ -539,13 +520,6 @@ export function initTechnicalLibrary(root, resolveAsset) {
       );
     });
 
-    for (const blob of inkBlobs) {
-      blob.setAttribute("r", reducedMotion ? "760" : "0");
-    }
-    if (!reducedMotion) {
-      inkStart = win.performance.now() + 60;
-      inkRunning = true;
-    }
   }, sig);
 
   // Controls
@@ -679,14 +653,17 @@ export function initTechnicalLibrary(root, resolveAsset) {
     ensureRunning();
   }, sig);
 
+  function updateCursorState() {
+    if (!hasPointer) return;
+    cursorEl.style.transform = `translate3d(${mx.toFixed(2)}px, ${my.toFixed(2)}px, 0)`;
+    const overSpine = !isOpen && !overNav && !dragging && hover !== -1 && Math.abs(hover - s) > 0.5;
+    cursorEl.classList.toggle("off", overNav);
+    cursorEl.classList.toggle("btn", !overNav && overBtn);
+    cursorEl.classList.toggle("open", !overNav && !overBtn && onCover);
+    cursorEl.classList.toggle("spine", !overNav && !overBtn && !onCover && overSpine);
+  }
+
   win.addEventListener("pointermove", (e) => {
-    mx = e.clientX;
-    my = e.clientY;
-    if (!hasPointer) {
-      hasPointer = true;
-      cx = mx;
-      cy = my;
-    }
     const target = e.target;
     overNav = !!(
       !isOpen &&
@@ -695,7 +672,47 @@ export function initTechnicalLibrary(root, resolveAsset) {
       target.closest("header, #mobile-navigation")
     );
     overBtn = !!(target && target.closest && target.closest("button, a"));
-    ensureRunning();
+
+    const prevOnCover = onCover;
+    const prevHover = hover;
+    mx = e.clientX;
+    my = e.clientY;
+    if (!hasPointer) {
+      hasPointer = true;
+      cx = mx;
+      cy = my;
+    }
+
+    // keep hover/cover state fresh for cursor + click, but avoid full renders on every move
+    if (!isOpen) {
+      const rootRect = root.getBoundingClientRect();
+      const cxCenter = rootRect.left + rootRect.width / 2;
+      const cyCenter = rootRect.top + rootRect.height / 2;
+      const nearShelf = Math.abs(my - cyCenter) < H * 0.75 && Math.abs(mx - cxCenter) < (W / 2 + d);
+      if (nearShelf) {
+        let h = -1;
+        for (let idx = 0; idx < N; idx++) {
+          const r = wrapRel(idx - s);
+          if (Math.abs(r) < 0.5) continue;
+          const bx = r * (ws + gap) + (d - ws + 1.6 * gap) * stepB(r);
+          if (Math.abs(mx - (cxCenter + bx)) < ws / 2 && Math.abs(my - cyCenter) < H / 2) {
+            h = idx;
+            break;
+          }
+        }
+        hover = h;
+      } else {
+        hover = -1;
+      }
+      onCover = !dragging && isPointOnActiveCover(mx, my);
+    } else {
+      hover = -1;
+      onCover = false;
+    }
+
+    cx = mx; cy = my;
+    updateCursorState();
+    if (dragging || onCover || prevOnCover || hover !== prevHover) ensureRunning();
 
     if (!pointerDown || isOpen) return;
     const dx = e.clientX - startX;
@@ -709,6 +726,7 @@ export function initTechnicalLibrary(root, resolveAsset) {
         lastDir = nextT > T ? 1 : -1;
       }
       T = nextT;
+      ensureRunning();
     }
   }, sig);
 
@@ -858,48 +876,16 @@ export function initTechnicalLibrary(root, resolveAsset) {
     playBtn.style.transform = `translate(-50%, -50%) scale(${ps.toFixed(4)})`;
     playBtn.style.pointerEvents = ps > 0.2 ? "auto" : "none";
 
-    // 6. Custom cursor smoothing & state
-    if (hasPointer) {
-      const curAlpha = 1 - Math.exp(-16 * dt);
-      cx += (mx - cx) * curAlpha;
-      cy += (my - cy) * curAlpha;
-      cursorEl.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
+    // 6. Custom cursor state
+    updateCursorState();
 
-      const overSpine =
-        !isOpen &&
-        !overNav &&
-        !dragging &&
-        hover !== -1 &&
-        Math.abs(hover - s) > 0.5;
-
-      cursorEl.classList.toggle("off", overNav);
-      cursorEl.classList.toggle("btn", !overNav && overBtn);
-      cursorEl.classList.toggle("open", !overNav && !overBtn && onCover);
-      cursorEl.classList.toggle("spine", !overNav && !overBtn && !onCover && overSpine);
-    }
-
-    // 7. Ink blot cover reveal
-    if (inkRunning) {
-      const elapsed = now - inkStart;
-      for (const blob of inkBlobs) {
-        const delay = Number(blob.dataset.delay) || 0;
-        const p = Math.max(0, Math.min(1, (elapsed - delay) / 1250));
-        const eased = 1 - Math.pow(1 - p, 3);
-        blob.setAttribute("r", (eased * 760).toFixed(1));
-      }
-      if (elapsed >= 2400) {
-        inkRunning = false;
-      }
-    }
-
-    const cursorSettled = !hasPointer || (Math.abs(mx - cx) < 0.25 && Math.abs(my - cy) < 0.25);
     const tiltSettled = Math.abs(targetTiltX - tiltX) < 0.02 && Math.abs(targetTiltY - tiltY) < 0.02;
     const moving =
       dragging ||
-      inkRunning ||
+      isOpen ||
+      isClosing ||
       anyLiftMoving ||
       Math.abs(T - s) > 0.002 ||
-      !cursorSettled ||
       !tiltSettled;
 
     if (moving) {

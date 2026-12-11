@@ -71,30 +71,13 @@ export const technicalLibraryMarkup = `
     </div>
     <div class="d-poster-wrap">
       <div class="d-poster">
-        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 648 900" aria-hidden="true">
+                <svg viewBox="0 0 648 900" aria-hidden="true">
           <defs>
             <clipPath id="posterClip">
               <rect x="0" y="0" width="648" height="900" rx="3" ry="3" />
             </clipPath>
-            <filter id="inkFilter" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1048" height="1300" color-interpolation-filters="sRGB">
-              <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-            <mask id="inkMask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1048" height="1300">
-              <g filter="url(#inkFilter)" fill="#ffffff">
-                <circle class="ink-blob" cx="200" cy="330" r="0" data-delay="0" />
-                <circle class="ink-blob" cx="460" cy="600" r="0" data-delay="120" />
-                <circle class="ink-blob" cx="330" cy="120" r="0" data-delay="220" />
-                <circle class="ink-blob" cx="120" cy="760" r="0" data-delay="300" />
-                <circle class="ink-blob" cx="540" cy="250" r="0" data-delay="360" />
-                <circle class="ink-blob" cx="340" cy="860" r="0" data-delay="420" />
-                <circle class="ink-blob" cx="315" cy="470" r="0" data-delay="180" />
-              </g>
-            </mask>
           </defs>
-          <g mask="url(#inkMask)">
-            <g clip-path="url(#posterClip)" id="posterArt"></g>
-          </g>
+          <g clip-path="url(#posterClip)" id="posterArt"></g>
         </svg>
         <div class="d-contents" id="dContents" aria-hidden="true">
           <div class="d-con-head">
