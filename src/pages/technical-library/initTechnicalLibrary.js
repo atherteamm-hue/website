@@ -693,18 +693,6 @@ export function initTechnicalLibrary(root) {
           T = Math.round(T) + 1;
         });
 
-        logoBtn.addEventListener("click", () => {
-          if (menuOpen) setMenu(false);
-          if (isOpen) {
-            closeDetail();
-            return;
-          }
-          jumpToVol(0);
-        });
-
-        navTech.addEventListener("click", () => {
-          if (isOpen) closeDetail();
-        });
 
         function jumpToVol(targetIdx) {
           const cur = Math.round(T);
@@ -731,10 +719,6 @@ export function initTechnicalLibrary(root) {
         // Keyboard
         const onKeyDown = (e) => {
           if (e.key === "Escape") {
-            if (menuOpen) {
-              setMenu(false);
-              return;
-            }
             if (isOpen) {
               e.preventDefault();
               closeDetail();
