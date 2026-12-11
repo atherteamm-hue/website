@@ -11,17 +11,20 @@ export const TechnicalLibraryPage: React.FC = () => {
     const root = rootRef.current;
     if (!root) return;
 
-    (window as any).__ATHAR_ASSET__ = (path: string) => assetUrl(path);
-
     const logo = root.querySelector<HTMLImageElement>('[data-athar-logo]');
     if (logo) logo.src = assetUrl('logo.svg');
 
-    const cleanup = initTechnicalLibrary(root);
+    const cleanup = initTechnicalLibrary(root, assetUrl);
     return () => {
       cleanup?.();
-      delete (window as any).__ATHAR_ASSET__;
     };
   }, []);
 
-  return <div ref={rootRef} className="technical-library" dangerouslySetInnerHTML={{ __html: technicalLibraryMarkup }} />;
+  return (
+    <div
+      ref={rootRef}
+      className="technical-library"
+      dangerouslySetInnerHTML={{ __html: technicalLibraryMarkup }}
+    />
+  );
 };
