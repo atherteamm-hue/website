@@ -516,6 +516,7 @@ export function initTechnicalLibrary(root) {
 
         // Open detail sheet
         function openDetail() {
+          ensureRunning();
           if (isOpen || isClosing) return;
           T = Math.round(T);
           s = T;
@@ -594,6 +595,7 @@ export function initTechnicalLibrary(root) {
 
         // Close detail sheet
         function closeDetail() {
+          ensureRunning();
           if (!isOpen || isClosing) return;
           isClosing = true;
           inkRunning = false;
@@ -645,6 +647,7 @@ export function initTechnicalLibrary(root) {
           if (!isOpen || isClosing) return;
           lastDir = 1;
           T = Math.round(T) + 1;
+          ensureRunning();
           s = T;
           const idx = ((Math.round(s) % N) + N) % N;
           setActive(idx, 1, true);
@@ -684,6 +687,7 @@ export function initTechnicalLibrary(root) {
           if (isOpen) return;
           lastDir = -1;
           T = Math.round(T) - 1;
+          ensureRunning();
         });
 
         nextBtn.addEventListener("click", () => {
@@ -717,6 +721,7 @@ export function initTechnicalLibrary(root) {
 
         // Keyboard
         const onKeyDown = (e) => {
+          ensureRunning();
           if (e.key === "Escape") {
             if (isOpen) {
               e.preventDefault();
@@ -742,6 +747,7 @@ export function initTechnicalLibrary(root) {
         // Wheel
         let wheelTimer = 0;
         const onWheel = (e) => {
+          ensureRunning();
           if (isOpen || menuOpen) return;
           e.preventDefault();
           const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -776,6 +782,7 @@ export function initTechnicalLibrary(root) {
         let T0 = T;
 
         shelfEl.addEventListener("pointerdown", (e) => {
+          ensureRunning();
           if (isOpen || menuOpen) return;
           if (e.pointerType === "mouse" && e.button !== 0) return;
           const target = e.target;
@@ -904,8 +911,17 @@ export function initTechnicalLibrary(root) {
         // Single main requestAnimationFrame loop
         let lastTime = win.performance.now();
         let rafId = 0;
+        let running = false;
+
+        function ensureRunning() {
+          if (running) return;
+          running = true;
+          lastTime = win.performance.now();
+          rafId = win.requestAnimationFrame(frame);
+        }
 
         function frame(now) {
+          if (!running) return;
           const dt = Math.min((now - lastTime) / 1000, 0.05);
           lastTime = now;
 
@@ -991,7 +1007,13 @@ export function initTechnicalLibrary(root) {
             }
           }
 
-          rafId = win.requestAnimationFrame(frame);
+          const moving = dragging || isOpen || inkRunning || Math.abs(T - s) > 0.002 || Math.abs(tiltX) > 0.01 || Math.abs(tiltY) > 0.01 || hasPointer;
+          if (moving) {
+            rafId = win.requestAnimationFrame(frame);
+          } else {
+            running = false;
+            rafId = 0;
+          }
         }
 
         // Initial setup
@@ -999,22 +1021,35 @@ export function initTechnicalLibrary(root) {
         setActive(active, 1, true);
         renderBooks(0.016);
 
-        win.addEventListener("resize", measure);
+        const onResize = () => { measure(); ensureRunning(); };
+        win.addEventListener("resize", onResize);
         if (doc.fonts && doc.fonts.ready) {
-          doc.fonts.ready.then(() => updateTabIndicator(active, true));
+          doc.fonts.ready.then(() => { updateTabIndicator(active, true); ensureRunning(); });
         }
 
-        rafId = win.requestAnimationFrame(frame);
+        const onVisibility = () => {
+          if (doc.hidden) {
+            running = false;
+            if (rafId) { try { win.cancelAnimationFrame(rafId); } catch {} rafId = 0; }
+          } else {
+            ensureRunning();
+          }
+        };
+        doc.addEventListener('visibilitychange', onVisibility);
+
+        ensureRunning();
 
         return () => {
-          try { win.cancelAnimationFrame(rafId); } catch {}
-          win.removeEventListener("resize", measure);
+          running = false;
+          if (rafId) { try { win.cancelAnimationFrame(rafId); } catch {} }
+          win.removeEventListener("resize", onResize);
           win.removeEventListener("keydown", onKeyDown);
           root.removeEventListener("wheel", onWheel);
           root.removeEventListener("pointermove", onPointerMove);
           win.removeEventListener("pointerup", endDrag);
           win.removeEventListener("pointercancel", endDrag);
           root.removeEventListener("pointerleave", onPointerLeave);
+          doc.removeEventListener('visibilitychange', onVisibility);
         };
 }
     
