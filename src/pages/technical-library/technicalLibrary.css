@@ -15,7 +15,11 @@
         src: url("/fonts/helvetica-now-display-w01-rg.woff2") format("woff2");
       }
 
-.technical-library :root {
+.technical-library, .technical-library *, .technical-library *::before, .technical-library *::after {
+        box-sizing: border-box;
+      }
+
+.technical-library {
         --font-heading: "HelveticaNowDisplay-Medium", "Helvetica Neue", Arial, sans-serif;
         --font-body: "HelveticaNowDisplayW01-Rg", "Helvetica Neue", Arial, sans-serif;
         --paper: #ffffff;
@@ -27,17 +31,10 @@
         --border-strong: #d4d4d4;
         --ease: cubic-bezier(.2, .8, .2, 1);
         --H: min(39vh, 26vw);
-      }
-
-.technical-library, .technical-library *, .technical-library *::before, .technical-library *::after {
-        box-sizing: border-box;
-      }
-
-.technical-library {
         position: relative;
         width: 100%;
-        min-height: 100svh;
-        height: 100svh;
+        min-height: calc(100svh - 88px);
+        height: calc(100svh - 88px);
         background: transparent;
         color: var(--ink);
         font-family: var(--font-body);

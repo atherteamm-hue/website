@@ -272,7 +272,6 @@ export function initTechnicalLibrary(root) {
 
         // DOM references
         const hProbe = root.querySelector("#hProbe");
-        const bgVideo = document.getElementById("bgVideo");
         const shelfEl = root.querySelector("#shelf");
         const stageEl = root.querySelector("#stage");
         const playBtn = root.querySelector("#playBtn");
@@ -734,7 +733,7 @@ export function initTechnicalLibrary(root) {
             e.preventDefault();
             lastDir = 1;
             T = Math.round(T) + 1;
-          } else if (e.key === "Enter" && doc.activeElement === document.body) {
+           } else if (e.key === "Enter" && (doc.activeElement === doc.body || doc.activeElement === root)) {
             e.preventDefault();
             openDetail();
           }
@@ -859,9 +858,9 @@ export function initTechnicalLibrary(root) {
         win.addEventListener("pointerup", endDrag);
         win.addEventListener("pointercancel", endDrag);
         win.addEventListener("keydown", onKeyDown);
-        win.addEventListener("wheel", onWheel, { passive: false });
-        win.addEventListener("pointermove", onPointerMove);
-        doc.documentElement.addEventListener("pointerleave", onPointerLeave);
+        root.addEventListener("wheel", onWheel, { passive: false });
+        root.addEventListener("pointermove", onPointerMove);
+        root.addEventListener("pointerleave", onPointerLeave);
         // Render 3D turning books
         function renderBooks(dt) {
           const liftAlpha = reducedMotion ? 1 : 1 - Math.exp(-12 * dt);
@@ -1011,11 +1010,11 @@ export function initTechnicalLibrary(root) {
           try { win.cancelAnimationFrame(rafId); } catch {}
           win.removeEventListener("resize", measure);
           win.removeEventListener("keydown", onKeyDown);
-          win.removeEventListener("wheel", onWheel);
-          win.removeEventListener("pointermove", onPointerMove);
+          root.removeEventListener("wheel", onWheel);
+          root.removeEventListener("pointermove", onPointerMove);
           win.removeEventListener("pointerup", endDrag);
           win.removeEventListener("pointercancel", endDrag);
-          doc.documentElement.removeEventListener("pointerleave", onPointerLeave);
+          root.removeEventListener("pointerleave", onPointerLeave);
         };
 }
     
