@@ -981,7 +981,7 @@
 
       /* Responsive <= 767px */
       @media (max-width: 767px) {
-.technical-library :root {
+        .technical-library {
           --H: min(52vw, 34svh);
         }
 
