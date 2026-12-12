@@ -16,8 +16,8 @@ export function initTechnicalLibrary(root, resolveAsset) {
       title: "C++ Programming",
       subtitle: "Systems programming, STL, and performance fundamentals",
       stack: "C++ · STL · CMake · Linux · GDB",
-      cover: "technical-library/cpp-programming-cover.png",
-      spine: "technical-library/cpp-programming-spine.png",
+      cover: "technical-library/cpp-programming-cover.webp",
+      spine: "technical-library/cpp-programming-spine.webp",
       synopsis:
         "Practical C++ for engineering software: memory layout, STL data structures, CMake build workflows, and debugging for reliable robotics and embedded systems.",
       modules: [
@@ -33,8 +33,8 @@ export function initTechnicalLibrary(root, resolveAsset) {
       title: "Python Programming",
       subtitle: "Automation scripts, data handling, and prototyping",
       stack: "Python · NumPy · OpenCV · Automation · APIs",
-      cover: "technical-library/python-programming-cover.png",
-      spine: "technical-library/python-programming-spine.png",
+      cover: "technical-library/python-programming-cover.webp",
+      spine: "technical-library/python-programming-spine.webp",
       synopsis:
         "Python for engineers: fast prototyping, automation, data processing, computer vision pipelines, and practical scripts that support technical workflows.",
       modules: [
@@ -50,8 +50,8 @@ export function initTechnicalLibrary(root, resolveAsset) {
       title: "Mechanical Design",
       subtitle: "CAD modeling, assemblies, and manufacturable parts",
       stack: "SolidWorks · Assemblies · GD&T · DFM · Prototyping",
-      cover: "technical-library/mechanical-design-cover.png",
-      spine: "technical-library/mechanical-design-spine.png",
+      cover: "technical-library/mechanical-design-cover.webp",
+      spine: "technical-library/mechanical-design-spine.webp",
       synopsis:
         "Mechanical design foundations for building real parts: parametric modeling, assemblies, engineering tolerances, and design choices that can be manufactured.",
       modules: [
