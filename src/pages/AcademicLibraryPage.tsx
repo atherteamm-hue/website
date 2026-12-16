@@ -10,6 +10,7 @@ import { ImgToPdf } from '../components/pdf-tools/ImgToPdf.tsx';
 import { PdfWatermark } from '../components/pdf-tools/PdfWatermark.tsx';
 import { PdfRotate } from '../components/pdf-tools/PdfRotate.tsx';
 import { PdfPageNumbers } from '../components/pdf-tools/PdfPageNumbers.tsx';
+import { PdfReverse } from '../components/pdf-tools/PdfReverse.tsx';
 import { MaeSimulations } from '../components/MaeSimulations.tsx';
 import { assetUrl } from '../utils/assetUrl.ts';
 
@@ -309,7 +310,7 @@ export function AcademicLibraryPage() {
             Academic Toolkit
           </h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
             <div className="relative group">
               <span className="absolute -top-3 left-4 bg-black text-white text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full z-10 shadow-sm pointer-events-none">By Athar</span>
               <PdfMerger />
@@ -333,6 +334,10 @@ export function AcademicLibraryPage() {
             <div className="relative group">
               <span className="absolute -top-3 left-4 bg-black text-white text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full z-10 shadow-sm pointer-events-none">By Athar</span>
               <PdfPageNumbers />
+            </div>
+            <div className="relative group">
+              <span className="absolute -top-3 left-4 bg-black text-white text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full z-10 shadow-sm pointer-events-none">By Athar</span>
+              <PdfReverse />
             </div>
 
             <a 
