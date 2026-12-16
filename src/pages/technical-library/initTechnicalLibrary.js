@@ -7,7 +7,7 @@ export function initTechnicalLibrary(root, resolveAsset) {
   const ac = new AbortController();
   const sig = { signal: ac.signal };
 
-  // --- 3 ATHAR Technical Library Courses (C++, Python, Mechanical Design) ---
+  // --- ATHAR Technical Library Courses (C++, Python, Linux, Mechanical Design) ---
   const VOLUMES = [
     {
       id: "cpp-programming",
@@ -44,6 +44,23 @@ export function initTechnicalLibrary(root, resolveAsset) {
       ]
     },
     {
+      id: "linux",
+      group: "coding",
+      groupLabel: "Coding & Software",
+      title: "Linux",
+      subtitle: "Command line, shell scripting, and system administration",
+      stack: "Bash · Filesystem · Processes · systemd · Networking",
+      cover: "technical-library/linux-cover.webp",
+      spine: "technical-library/linux-spine.webp",
+      synopsis:
+        "Practical Linux for engineers: navigating the shell, scripting routine tasks, managing processes and services, and working confidently on remote systems.",
+      modules: [
+        { name: "Shell & Filesystem", desc: "Navigation, permissions, pipes, and everyday command-line tools." },
+        { name: "Scripting & Automation", desc: "Bash scripts, variables, loops, and repeatable maintenance tasks." },
+        { name: "System Administration", desc: "Processes, services, packages, logs, and basic remote access." }
+      ]
+    },
+    {
       id: "mechanical-design",
       group: "cad",
       groupLabel: "CAD & Mechanics",
@@ -62,10 +79,10 @@ export function initTechnicalLibrary(root, resolveAsset) {
     }
   ];
 
-  const N = VOLUMES.length; // 3
+  const N = VOLUMES.length; // 4
   const GROUP_START = {
     coding: 0,
-    cad: 2
+    cad: 3
   };
 
   function asset(path) {
@@ -167,7 +184,7 @@ export function initTechnicalLibrary(root, resolveAsset) {
   // Cache detail cover inner SVGs
   const coverInnerCache = VOLUMES.map((v) => buildCoverInner(v));
 
-  // Build only the 3 unique 3D book elements (C++, Python, Mechanical Design)
+  // Build the unique 3D book elements (C++, Python, Linux, Mechanical Design)
   const books = [];
   const lifts = new Float32Array(N);
 
@@ -213,7 +230,7 @@ export function initTechnicalLibrary(root, resolveAsset) {
     books.push({ v: i, i, el, sp, cv });
   }
 
-  // Engine state (starts centered on index 1: Python Programming, with C++ on left and Mechanical Design on right)
+  // Engine state (starts centered on index 1: Python Programming, with C++ on left and Linux on right)
   let s = 1;
   let T = 1;
   let hover = -1;
