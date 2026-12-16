@@ -1,4 +1,4 @@
-import type { Frac } from '../../utils/matrixMath';
+import type { Frac } from '../../utils/matrix/index';
 
 export type Tone = 'neutral' | 'blue';
 

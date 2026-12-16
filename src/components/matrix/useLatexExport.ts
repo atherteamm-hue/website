@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { stepsToLatexDocument, type MathStep } from '../../utils/matrixMath';
+import { stepsToLatexDocument, type MathStep } from '../../utils/matrix/index';
 
 export function useLatexExport(
   steps: MathStep[], defLabel: string, operation: string,

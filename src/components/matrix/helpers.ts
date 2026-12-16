@@ -1,4 +1,4 @@
-import { Frac } from '../../utils/matrixMath';
+import { Frac } from '../../utils/matrix/index';
 
 // ------------------------------------------------------------------
 // Small helpers

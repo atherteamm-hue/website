@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Linkedin, Instagram, Facebook, Youtube } from 'lucide-react';
-import { useTypewriter } from '../useTypewriter.ts';
+import { useTypewriter } from '../hooks/useTypewriter.ts';
 import { PageId } from '../types.ts';
 
 interface HomePageProps {

@@ -1,0 +1,14 @@
+export { gcdBigInt, bigSqrt, simplifySqrt, Frac, F0, F1 } from './fractions.ts';
+export type { Mat, Vec, StepStatus, MathStep } from './types.ts';
+export { getVarName } from './types.ts';
+export { toFracMatrix, toFracVector, getTransposeFrac, getTraceFrac, dotProductFrac } from './conversion.ts';
+export { nullSpaceBasis } from './elimination.ts';
+export { getDeterminantFrac, getDeterminantSteps } from './determinant.ts';
+export { getCofactorMatrixFrac, getInverseFrac, getCofactorSteps, getInverseSteps, getInverseGaussJordanSteps } from './inverse.ts';
+export { getTransposeSteps, getTraceSteps, getSymmetrySteps, operateMatricesFrac, getOperationSteps } from './operations.ts';
+export { getRREFSteps, getRankFrac, getNullityFrac, getSubspaceSteps, getIndependenceSteps } from './rank.ts';
+export { getLUSteps, gramSchmidtSteps } from './decomposition.ts';
+export { charPolyCoeffs, getEigenSteps, getEigenvalues2x2 } from './eigen.ts';
+export { dotProductSteps, crossProductSteps, angleSteps, projectionSteps, linearTransformation } from './vectors.ts';
+export { solveGaussJordanSteps, solveGaussianSteps, solveCramerSteps, solveInverseMethodSteps, getLeastSquaresSteps } from './systems.ts';
+export { escapeLatex, formatMatrixLatex, stepsToLatexDocument } from './latex.ts';

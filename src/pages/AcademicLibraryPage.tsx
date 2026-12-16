@@ -4,12 +4,12 @@ import { createPortal } from 'react-dom';
 import { FileArchive, FileEdit, GraduationCap, ArrowRight } from 'lucide-react';
 import { curriculumData } from '../data/curriculumData.ts';
 import { CourseModal } from '../components/CourseModal.tsx';
-import { PdfMerger } from '../components/PdfMerger.tsx';
-import { PdfSplitter } from '../components/PdfSplitter.tsx';
-import { ImgToPdf } from '../components/ImgToPdf.tsx';
-import { PdfWatermark } from '../components/PdfWatermark.tsx';
-import { PdfRotate } from '../components/PdfRotate.tsx';
-import { PdfPageNumbers } from '../components/PdfPageNumbers.tsx';
+import { PdfMerger } from '../components/pdf-tools/PdfMerger.tsx';
+import { PdfSplitter } from '../components/pdf-tools/PdfSplitter.tsx';
+import { ImgToPdf } from '../components/pdf-tools/ImgToPdf.tsx';
+import { PdfWatermark } from '../components/pdf-tools/PdfWatermark.tsx';
+import { PdfRotate } from '../components/pdf-tools/PdfRotate.tsx';
+import { PdfPageNumbers } from '../components/pdf-tools/PdfPageNumbers.tsx';
 import { MaeSimulations } from '../components/MaeSimulations.tsx';
 import { assetUrl } from '../utils/assetUrl.ts';
 

@@ -240,6 +240,7 @@ circuits_1: {
       ],
       
       mid: [
+        { label: "2026", url: "/Circuit_1/PastPapers/Mid_2026-27_T1_Circuit1.pdf" },
         { label: "2026", url: "/Circuit_1/PastPapers/Mid_2026_Circuit1.pdf" },
         { label: "2026", url: "/Circuit_1/PastPapers/Mid_2025_Sem2_Circuit1.pdf" },
         { label: "2025", url: "/Circuit_1/PastPapers/Mid_2025_Circuit1.pdf" },
@@ -548,7 +549,9 @@ control_lab: {
         { label: "Hilmi Nazzal Booklet", url: "/Control Lab/summarize/hilmi-nazzal-booklet-3rd-edition.pdf" },
         { label: "Lab Summary New", url: "/Control Lab/summarize/lab-summary-new.pdf" }
       ], 
-      videos: [], 
+      videos: [
+    { label: "Anas Majdi", url: "https://youtube.com/playlist?list=PLU2kX7wjsVFg&si=-3Q7qCP-4M_yoepv" }
+      ], 
       mid: [
         { label: "2024", url: "/Control Lab/past-papers/mid/mid-2024-2025-solved.pdf" },
         { label: "Mid", url: "/Control Lab/past-papers/mid/mid-izd9-1.pdf" },
@@ -649,7 +652,10 @@ electrical_machines: {
         }
       ], 
       summaries: [
-        { label: "Spark Team Summary", url: "/electric-machines-1/past_papers/04_ملخص-سبارك.pdf" }
+        { label: "Spark Team Summary", url: "/electric-machines-1/past_papers/04_ملخص-سبارك.pdf" },
+        { label: "Rules Summary by MAE", url: "/electric-machines-1/summarize/02_machines-rules-summary-by-mae.pdf" },
+        { label: "Slides", url: "/electric-machines-1/summarize/03_machine-slides.pdf" },
+        { label: "Eng. Yassin Slides", url: "/electric-machines-1/summarize/01_dr-yassin-machine-slides.pdf" }
       ], 
       videos: [
         { label: "CNE", url: "https://youtube.com/playlist?list=PLJwCQtAhsso9W8OA0W2Dx1sWA1dDqvixz&si=cu7raPTQ9r5PN8Xv" }

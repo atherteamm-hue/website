@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import type { Frac, MathStep } from '../../utils/matrixMath';
+import type { Frac, MathStep } from '../../utils/matrix/index';
 
 export function usePdfExport(
   steps: MathStep[], operation: string, fmt: (v: Frac) => string,

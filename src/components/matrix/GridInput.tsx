@@ -1,4 +1,4 @@
-import { getVarName } from '../../utils/matrixMath';
+import { getVarName } from '../../utils/matrix/index';
 import { Cell } from './Cell';
 
 export function GridInput({

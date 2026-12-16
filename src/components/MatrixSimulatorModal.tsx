@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertTriangle } from 'lucide-react';
-import type { Frac, MathStep } from '../utils/matrixMath';
+import type { Frac, MathStep } from '../utils/matrix/index';
 import { opOf } from './matrix/catalog';
 import { HISTORY_KEY, resize1, resize2, type HistoryItem } from './matrix/helpers';
 import { Header } from './matrix/Header';
