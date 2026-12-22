@@ -250,7 +250,7 @@ circuits_1: {
         { label: "2024", url: "/Circuit_1/PastPapers/Mid_2024_Circuit1.pdf" },
         { label: "2024", url: "/Circuit_1/PastPapers/Mid_2024_Summer_Circuit1.pdf" },
         { label: "2023", url: "/Circuit_1/PastPapers/Mid_2023_Circuit1.pdf" },
-        { label: "Screen", url: "/Circuit_1/PastPapers/Mid_Screens_2020-2021_Circuit1.pdf" },
+        { label: "2020-2021 Screens", url: "/Circuit_1/PastPapers/Mid_Screens_2020-2021_Circuit1.pdf" },
         { label: "2015", url: "/Circuit_1/PastPapers/Mid_2015_Circuit1.pdf" },
         { label: "2014", url: "/Circuit_1/PastPapers/Mid_2014_Circuit1.pdf" },
         { label: "Mid", url: "/Circuit_1/PastPapers/Mid_Exam_Circuit1.pdf" },
@@ -464,14 +464,14 @@ communication: {
       mid: [
         { label: "2026", url: "/communication/pastpapers/Mids/Mid_2026.pdf" },
         { label: "2025", url: "/communication/pastpapers/Mids/Mid_2025.pdf" },
+        { label: "2025", url: "/communication/pastpapers/Mids/Mid_25-26_1st_Semester_MAE.pdf" },
         { label: "2024", url: "/communication/pastpapers/Mids/Mid_2024.pdf" },
         { label: "2024", url: "/communication/pastpapers/Mids/Mid_Exam_2024.pdf" },
         { label: "2023", url: "/communication/pastpapers/Mids/Mid_T2_2023.pdf" },
         { label: "2023", url: "/communication/pastpapers/Mids/Mid_T3_2023.pdf" },
         { label: "2023", url: "/communication/pastpapers/Mids/Mid_2023.pdf" },
         { label: "2022", url: "/communication/pastpapers/Mids/Mid_2022_Additional.pdf" },
-        { label: "Mid", url: "/communication/pastpapers/Mids/Mid_25-26_1st_Semester_MAE.pdf" },
-        { label: "Mid", url: "/communication/pastpapers/Mids/Mid_Fall_2022-23.pdf" }
+        { label: "2022", url: "/communication/pastpapers/Mids/Mid_Fall_2022-23.pdf" }
       ], 
       
       final: [
@@ -827,14 +827,14 @@ signals: {
         { label: "2023", url: "/Signal/pastpapers/midterms/Signal Midterm 2023.pdf" },
         { label: "2023", url: "/Signal/pastpapers/midterms/امتحان ميد 2023_.pdf" },
         { label: "2023", url: "/Signal/pastpapers/midterms/ميد 2023_.pdf" },
-        { label: "Mid", url: "/Signal/pastpapers/midterms/ميد 2008_.pdf" },
-        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm 2008.pdf" },
-        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm 2006.pdf" },
-        { label: "Mid", url: "/Signal/pastpapers/midterms/Exam Midterm 2005.pdf" },
-        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm 2005.pdf" },
-        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm Exam 2005.pdf" },
-        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm 2004.pdf" },
-        { label: "Mid", url: "/Signal/pastpapers/midterms/Midterm Exam 2004.pdf" }
+        { label: "2008", url: "/Signal/pastpapers/midterms/ميد 2008_.pdf" },
+        { label: "2008", url: "/Signal/pastpapers/midterms/Midterm 2008.pdf" },
+        { label: "2006", url: "/Signal/pastpapers/midterms/Midterm 2006.pdf" },
+        { label: "2005", url: "/Signal/pastpapers/midterms/Exam Midterm 2005.pdf" },
+        { label: "2005", url: "/Signal/pastpapers/midterms/Midterm 2005.pdf" },
+        { label: "2005", url: "/Signal/pastpapers/midterms/Midterm Exam 2005.pdf" },
+        { label: "2004", url: "/Signal/pastpapers/midterms/Midterm 2004.pdf" },
+        { label: "2004", url: "/Signal/pastpapers/midterms/Midterm Exam 2004.pdf" }
       ], 
       
       // 5. Final Exams (مرتبة تنازلياً)

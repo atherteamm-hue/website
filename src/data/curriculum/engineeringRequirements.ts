@@ -560,12 +560,12 @@ innovation: {
       ], 
       videos: [], 
       mid: [
-        { label: "Screen", url: "/Innovation-Organized/Past-Papers/Mid/Mid-2025-Screens.pdf" },
+        { label: "2025 Screens", url: "/Innovation-Organized/Past-Papers/Mid/Mid-2025-Screens.pdf" },
         { label: "Mid", url: "/Innovation-Organized/Past-Papers/Mid/Mid-Question-Bank.pdf" },
         { label: "Mid", url: "/Innovation-Organized/Past-Papers/Mid/Mid-Review-Questions.pdf" }
       ], 
       final: [
-        { label: "Screen", url: "/Innovation-Organized/Past-Papers/Final/Final-2025-Screens.pdf" },
+        { label: "2025 Screens", url: "/Innovation-Organized/Past-Papers/Final/Final-2025-Screens.pdf" },
         { label: "Final", url: "/Innovation-Organized/Past-Papers/Final/Final-Compiled-Solved.pdf" },
         { label: "Final", url: "/Innovation-Organized/Past-Papers/Final/Final-Question-Bank.pdf" },
         { label: "Final", url: "/Innovation-Organized/Past-Papers/Final/Final-Review-Questions.pdf" }
