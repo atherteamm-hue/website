@@ -122,7 +122,7 @@ export const TEAM_MEMBERS = [
     name: "Abdullah Bsaiso", 
     role: "Mechanical Technical Leader", 
     major: "Mechatronics Engineering ∙ 3rd Year", 
-    description: "The mastermind behind our website, digital media specialist (motion graphics & photo manipulation), and CSWA-certified SolidWorks modeler. Proficient in C++ and expanding into embedded systems and machine learning to integrate mechanical design with smart tech.", 
+    description: "The mastermind behind our website, digital media specialist (motion graphics & photo manipulation), and CSWP-certified SolidWorks modeler. Proficient in C++ and expanding into embedded systems and machine learning to integrate mechanical design with smart tech.", 
     linkedin: "https://www.linkedin.com/in/abdullah-bsaiso-a56023321/", 
     github: "https://github.com/Abooubaker",
     instagram: "",
