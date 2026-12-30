@@ -83,7 +83,7 @@ export const TEAM_MEMBERS = [
     name: "Anas Majdi", 
     role: "Head of Media", 
     major: "Mechatronics Engineering ∙ 3rd Year", 
-    description: "Head of ATHAR’s Media Team and the creative mastermind behind this digital platform. Anas is a Mechatronics engineering student with strong C++ skills, aspiring to dive deep into Embedded Systems. He is also a passionate tutor for engineering subjects, perfectly blending his love for technical logic with digital content management.", 
+    description: "Head of ATHAR’s Media Team, one of the masterminds behind our website, and a Certified SOLIDWORKS Associate (CSWA). Passionate about Embedded Systems and Robotics, with strong C++ skills and a keen interest in sharing knowledge through engineering tutorials.", 
     linkedin: "https://www.linkedin.com/in/anas-majdi-80863a384/", 
     github: "https://github.com/AnasMajdi",
     instagram: "",
