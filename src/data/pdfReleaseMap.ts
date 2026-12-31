@@ -726,6 +726,7 @@ export const PDF_RELEASE_ASSETS: Record<string, string> = {
   "/process control/past-papers/final/process-control-final-new.pdf": "process-control-final-new.pdf",
   "/process control/past-papers/mid/mid-2016.pdf": "mid-2016.pdf",
   "/process control/past-papers/mid/mid-2021.pdf": "process_control_past-papers_mid_mid-2021-a7edac0c.pdf",
+  "/process control/past-papers/mid/mid-2025.pdf": "process_control_past-papers_mid_mid-2025.pdf",
   "/process control/past-papers/mid/process-control-mid-exam-new.pdf": "process-control-mid-exam-new.pdf",
   "/process control/past-papers/mid/process-control-mid-new.pdf": "process-control-mid-new.pdf",
   "/process control/past-papers/quizzes/quiz-1-online.pdf": "quiz-1-online.pdf",
